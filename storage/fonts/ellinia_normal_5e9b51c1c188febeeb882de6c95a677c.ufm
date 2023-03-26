@@ -1,0 +1,90 @@
+StartFontMetrics 4.1
+Notice Converted by PHP-font-lib
+Comment https://github.com/PhenX/php-font-lib
+EncodingScheme FontSpecific
+FontName Ellinia CLM
+FontSubfamily Light
+UniqueID FontForge 2.0 : Ellinia CLM Light : 17-4-2013
+FullName Ellinia CLM Light
+Version Version 0.101 
+PostScriptName ElliniaCLM-Light
+Weight Medium
+ItalicAngle 0
+IsFixedPitch false
+UnderlineThickness 45
+UnderlinePosition -114
+FontHeightOffset 90
+Ascender 826
+Descender -275
+FontBBox -19 -184 785 734
+StartCharMetrics 69
+U 0 ; WX 1000 ; N glyph1 ; G 1
+U 13 ; WX 1000 ; N uni000D ; G 2
+U 32 ; WX 413 ; N space ; G 3
+U 33 ; WX 211 ; N exclam ; G 4
+U 34 ; WX 330 ; N quotedbl ; G 5
+U 35 ; WX 667 ; N numbersign ; G 6
+U 36 ; WX 642 ; N dollar ; G 7
+U 37 ; WX 660 ; N percent ; G 8
+U 38 ; WX 586 ; N ampersand ; G 9
+U 39 ; WX 183 ; N quotesingle ; G 10
+U 40 ; WX 238 ; N parenleft ; G 11
+U 41 ; WX 238 ; N parenright ; G 12
+U 42 ; WX 599 ; N asterisk ; G 13
+U 43 ; WX 578 ; N plus ; G 14
+U 44 ; WX 238 ; N comma ; G 15
+U 45 ; WX 578 ; N hyphen ; G 16
+U 46 ; WX 238 ; N period ; G 17
+U 47 ; WX 321 ; N slash ; G 18
+U 48 ; WX 642 ; N zero ; G 19
+U 49 ; WX 642 ; N one ; G 20
+U 50 ; WX 642 ; N two ; G 21
+U 51 ; WX 642 ; N three ; G 22
+U 52 ; WX 642 ; N four ; G 23
+U 53 ; WX 642 ; N five ; G 24
+U 54 ; WX 642 ; N six ; G 25
+U 55 ; WX 642 ; N seven ; G 26
+U 56 ; WX 642 ; N eight ; G 27
+U 57 ; WX 642 ; N nine ; G 28
+U 58 ; WX 238 ; N colon ; G 29
+U 59 ; WX 238 ; N semicolon ; G 30
+U 60 ; WX 513 ; N less ; G 31
+U 61 ; WX 578 ; N equal ; G 32
+U 62 ; WX 513 ; N greater ; G 33
+U 63 ; WX 605 ; N question ; G 34
+U 83 ; WX 642 ; N S ; G 35
+U 94 ; WX 367 ; N asciicircum ; G 36
+U 95 ; WX 458 ; N underscore ; G 37
+U 1487 ; WX 917 ; N uni05CF ; G 38
+U 1488 ; WX 624 ; N afii57664 ; G 39
+U 1489 ; WX 522 ; N afii57665 ; G 40
+U 1490 ; WX 355 ; N afii57666 ; G 41
+U 1491 ; WX 555 ; N afii57667 ; G 42
+U 1492 ; WX 605 ; N afii57668 ; G 43
+U 1493 ; WX 229 ; N afii57669 ; G 44
+U 1494 ; WX 315 ; N afii57670 ; G 45
+U 1495 ; WX 669 ; N afii57671 ; G 46
+U 1496 ; WX 642 ; N afii57672 ; G 47
+U 1497 ; WX 220 ; N afii57673 ; G 48
+U 1498 ; WX 514 ; N afii57674 ; G 49
+U 1499 ; WX 514 ; N afii57675 ; G 50
+U 1500 ; WX 532 ; N afii57676 ; G 51
+U 1501 ; WX 624 ; N afii57677 ; G 52
+U 1502 ; WX 660 ; N afii57678 ; G 53
+U 1503 ; WX 211 ; N afii57679 ; G 54
+U 1504 ; WX 321 ; N afii57680 ; G 55
+U 1505 ; WX 633 ; N afii57681 ; G 56
+U 1506 ; WX 605 ; N afii57682 ; G 57
+U 1507 ; WX 560 ; N afii57683 ; G 58
+U 1508 ; WX 560 ; N afii57684 ; G 59
+U 1509 ; WX 591 ; N afii57685 ; G 60
+U 1510 ; WX 601 ; N afii57686 ; G 61
+U 1511 ; WX 614 ; N afii57687 ; G 62
+U 1512 ; WX 568 ; N afii57688 ; G 63
+U 1513 ; WX 813 ; N afii57689 ; G 64
+U 1514 ; WX 668 ; N afii57690 ; G 65
+U 1523 ; WX 183 ; N uni05F3 ; G 66
+U 1524 ; WX 330 ; N uni05F4 ; G 67
+U 57344 ; WX 458 ; N uniE000 ; G 68
+EndCharMetrics
+EndFontMetrics
