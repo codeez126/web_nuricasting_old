@@ -16,16 +16,16 @@ class FirebaseController extends Controller
         $this->middleware('auth');
     }
 
-    public function getUsers(Request $request)
+    public function getUsers()
     {
         $users = self::Model('users', false, []);
         return response()->json($users);
     }
 
-    public function getGroups(Request $request)
+    public function getGroups()
     {
-        $users = self::Model('groups', false, []);
-        return response()->json($users);
+        $groups = self::Model('groups', false, []);
+        return response()->json($groups);
     }
 
     public function createGroup(Request $request)

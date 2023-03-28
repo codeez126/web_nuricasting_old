@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FirebaseController;
+use App\Http\Controllers\HomeController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -21,46 +22,53 @@ Route::get('/', function () {
 Auth::routes();
 // Event App Start
 Route::middleware(['user', 'fireauth'])->group(function () {
-    // Route::get('/home/customer', [App\Http\Controllers\HomeController::class, 'customer'])->middleware('user','fireauth');
-    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+    // Route::get('/home/customer', [HomeController::class, 'customer'])->middleware('user','fireauth');
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/casting', [HomeController::class, 'casting'])->name('casting');
+    Route::get('/add/casting', [HomeController::class, 'addCasting'])->name('add.casting');
+    Route::get('/availability', [HomeController::class, 'userAvailables'])->name('user.available');
+    Route::get('/coupons', [HomeController::class, 'coupons'])->name('coupons');
+    Route::get('/groups', [HomeController::class, 'groups'])->name('groups');
+    Route::get('/data', [HomeController::class, 'data'])->name('data');
+
     Route::get('/get/users', [FirebaseController::class, 'getUsers']);
     Route::get('/get/groups', [FirebaseController::class, 'getGroups']);
     Route::post('/create/group', [FirebaseController::class, 'createGroup']);
     Route::post('/delete/group', [FirebaseController::class, 'deleteGroup']);
     Route::resource('/home/profile', App\Http\Controllers\Auth\ProfileController::class);
 
-    Route::post('public/newevent/', [App\Http\Controllers\HomeController::class, 'create_events'])->name('newevent');
-    Route::post('public/newcoupon/', [App\Http\Controllers\HomeController::class, 'create_coupon']);
-    Route::post('public/edit-event/', [App\Http\Controllers\HomeController::class, 'edit_event'])->name('edit-event');
-    Route::post('public/update-event/', [App\Http\Controllers\HomeController::class, 'update_event'])->name('update-event');
-    Route::post('public/reject_user/', [App\Http\Controllers\HomeController::class, 'reject_user']);
-    Route::post('public/accept_user/', [App\Http\Controllers\HomeController::class, 'accept_user']);
-    Route::post('public/custom_username/', [App\Http\Controllers\HomeController::class, 'custom_username']);
-    Route::post('public/users-event/', [App\Http\Controllers\HomeController::class, 'user_event'])->name('users-event');
-    Route::post('public/reject_user_for_event/', [App\Http\Controllers\HomeController::class, 'reject_user_for_event']);
-    Route::post('public/accept_user_for_event/', [App\Http\Controllers\HomeController::class, 'accept_user_for_event']);
-    Route::post('public/delete_coupon/', [App\Http\Controllers\HomeController::class, 'delete_coupon']);
-    Route::get('public/joined_user_pdf/', [App\Http\Controllers\HomeController::class, 'joined_user_pdf']);
-    Route::get('public/joined_paid_user_pdf/', [App\Http\Controllers\HomeController::class, 'joined_user_paid_pdf']);
-    Route::get('public/joined_unpaid_user_pdf/', [App\Http\Controllers\HomeController::class, 'joined_user_unpaid_pdf']);
-    Route::post('public/paidToUser/', [App\Http\Controllers\HomeController::class, 'paid_to_user']);
-    Route::post('public/askDocuments/', [App\Http\Controllers\HomeController::class, 'ask_documents']);
+    Route::post('public/newevent/', [HomeController::class, 'create_events'])->name('newevent');
+    Route::post('public/newcoupon/', [HomeController::class, 'create_coupon']);
+    Route::post('public/edit-event/', [HomeController::class, 'edit_event'])->name('edit-event');
+    Route::post('public/update-event/', [HomeController::class, 'update_event'])->name('update-event');
+    Route::post('public/reject_user/', [HomeController::class, 'reject_user']);
+    Route::post('public/accept_user/', [HomeController::class, 'accept_user']);
+    Route::post('public/custom_username/', [HomeController::class, 'custom_username']);
+    Route::post('public/users-event/', [HomeController::class, 'user_event'])->name('users-event');
+    Route::post('public/reject_user_for_event/', [HomeController::class, 'reject_user_for_event']);
+    Route::post('public/accept_user_for_event/', [HomeController::class, 'accept_user_for_event']);
+    Route::post('public/delete_coupon/', [HomeController::class, 'delete_coupon']);
+    Route::get('public/joined_user_pdf/', [HomeController::class, 'joined_user_pdf']);
+    Route::get('public/joined_paid_user_pdf/', [HomeController::class, 'joined_user_paid_pdf']);
+    Route::get('public/joined_unpaid_user_pdf/', [HomeController::class, 'joined_user_unpaid_pdf']);
+    Route::post('public/paidToUser/', [HomeController::class, 'paid_to_user']);
+    Route::post('public/askDocuments/', [HomeController::class, 'ask_documents']);
 
-    Route::get('public/joined_user_pdf_view/', [App\Http\Controllers\HomeController::class, 'joined_user_pdf_view']);
-    Route::get('public/payment_user_pdf/', [App\Http\Controllers\HomeController::class, 'payment_users_pdf']);
-    Route::get('public/paid_user_pdf/', [App\Http\Controllers\HomeController::class, 'paid_users_pdf']);
-    Route::get('public/user_event_requests_pdf/', [App\Http\Controllers\HomeController::class, 'user_event_request_pdf']);
-    Route::post('public/get_user_available/', [App\Http\Controllers\HomeController::class, 'get_users_available']);
-    // Route::get('/public/confirm-driver/{id}', [App\Http\Controllers\HomeController::class, 'ConfirmDriver'])->name('confirm-driver')->middleware('user','fireauth');
-    // Route::get('/public/confirm-ride/{id}', [App\Http\Controllers\HomeController::class, 'ConfirmRide'])->name('confirm-ride')->middleware('user','fireauth');
+    Route::get('public/joined_user_pdf_view/', [HomeController::class, 'joined_user_pdf_view']);
+    Route::get('public/payment_user_pdf/', [HomeController::class, 'payment_users_pdf']);
+    Route::get('public/paid_user_pdf/', [HomeController::class, 'paid_users_pdf']);
+    Route::get('public/user_event_requests_pdf/', [HomeController::class, 'user_event_request_pdf']);
+    Route::post('public/get_user_available/', [HomeController::class, 'get_users_available']);
+    // Route::get('/public/confirm-driver/{id}', [HomeController::class, 'ConfirmDriver'])->name('confirm-driver')->middleware('user','fireauth');
+    // Route::get('/public/confirm-ride/{id}', [HomeController::class, 'ConfirmRide'])->name('confirm-ride')->middleware('user','fireauth');
 
     // Event App End
-    Route::post('/public/get_mesg/', [App\Http\Controllers\HomeController::class, 'ConfirmRide']);
-    Route::post('/public/admin-takeit/', [App\Http\Controllers\HomeController::class, 'AdminTakeIt']);
+    Route::post('/public/get_mesg/', [HomeController::class, 'ConfirmRide']);
+    Route::post('/public/admin-takeit/', [HomeController::class, 'AdminTakeIt']);
 
-    Route::post('/public/confirm-driver/', [App\Http\Controllers\HomeController::class, 'ConfirmDriver']);
-    Route::post('/public/update-priceByCity/', [App\Http\Controllers\HomeController::class, 'updatePriceByCity']);
-    Route::post('/public/get_filter_user/', [App\Http\Controllers\HomeController::class, 'getFilterUsers']);
+    Route::post('/public/confirm-driver/', [HomeController::class, 'ConfirmDriver']);
+    Route::post('/public/update-priceByCity/', [HomeController::class, 'updatePriceByCity']);
+    Route::post('/public/get_filter_user/', [HomeController::class, 'getFilterUsers']);
 });
 Route::middleware(['fireauth'])->group(function () {
     Route::get('/email/verify', [App\Http\Controllers\Auth\ResetController::class, 'verify_email'])->name('verify');
