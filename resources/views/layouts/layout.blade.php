@@ -16,7 +16,7 @@ $active_tab = \Request::path();
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <script src="https://kit.fontawesome.com/6acfe58f19.js" crossorigin="anonymous"></script>
     <script src="/jquery.multiselect.js"></script>
-    <html xmlns="http://www.w3.org/1999/xhtml" dir="rtl">
+    <html xmlns="http://www.w3.org/1999/xhtml" dir="ltr">
 </head>
 @include('layouts.css')
 
@@ -35,40 +35,40 @@ $active_tab = \Request::path();
         </button>
         <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
             <ul class="navbar-nav">
-                {{-- User Authorization --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'home' ? 'active' : '' }}"
+                {{-- Users Data --}}
+                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'data' ? 'active' : '' }}"
                     style="cursor: pointer;">
-                    <a class="nav-link" href="{{ route('home') }}">אישור משתמשים</a>
-                </li>
-                {{-- Add Casting --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'add/casting' ? 'active' : '' }}"
-                    style="cursor: pointer;">
-                    <a class="nav-link" href="{{ route('add.casting') }}">הוסף ליהוק</a>
-                </li>
-                {{-- Casting --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'casting' ? 'active' : '' }}"
-                    style="cursor: pointer;">
-                    <a class="nav-link" href="{{ route('casting') }}">ליהוקים</a>
-                </li>
-                {{-- User availability --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'availability' ? 'active' : '' }}"
-                    style="cursor: pointer;">
-                    <a class="nav-link" href="{{ route('user.available') }}">זמינות</a>
-                </li>
-                {{-- Coupon --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'coupons' ? 'active' : '' }}"
-                    style="cursor: pointer;">
-                    <a class="nav-link" href="{{ route('coupons') }}">קופונים</a>
+                    <a class="nav-link" href="{{ route('data') }}">נתונים</a>
                 </li>
                 {{-- Groups --}}
                 <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'groups' ? 'active' : '' }}"
                     style="cursor: pointer;">
                     <a class="nav-link" href="{{ route('groups') }}">Groups</a>
                 </li>
-                {{-- Users Data --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'data' ? 'active' : '' }}"
+                {{-- Coupon --}}
+                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'coupons' ? 'active' : '' }}"
                     style="cursor: pointer;">
-                    <a class="nav-link" href="{{ route('data') }}">נתונים</a>
+                    <a class="nav-link" href="{{ route('coupons') }}">קופונים</a>
+                </li>
+                {{-- User availability --}}
+                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'availability' ? 'active' : '' }}"
+                    style="cursor: pointer;">
+                    <a class="nav-link" href="{{ route('user.available') }}">זמינות</a>
+                </li>
+                {{-- Casting --}}
+                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'casting' ? 'active' : '' }}"
+                    style="cursor: pointer;">
+                    <a class="nav-link" href="{{ route('casting') }}">ליהוקים</a>
+                </li>
+                {{-- Add Casting --}}
+                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'add/casting' ? 'active' : '' }}"
+                    style="cursor: pointer;">
+                    <a class="nav-link" href="{{ route('add.casting') }}">הוסף ליהוק</a>
+                </li>
+                {{-- User Authorization --}}
+                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'home' ? 'active' : '' }}"
+                    style="cursor: pointer;">
+                    <a class="nav-link" href="{{ route('home') }}">אישור משתמשים</a>
                 </li>
             </ul>
         </div>
@@ -188,6 +188,10 @@ $active_tab = \Request::path();
                 //$("#payment-"+event_id+'-'+user_id).hide();
                 alert(data.msg);
             });
+        }
+
+        function closeModel(id){
+            $("#"+id).modal('hide');
         }
 
         $('.addName').on('click', function() {

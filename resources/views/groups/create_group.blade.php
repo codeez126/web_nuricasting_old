@@ -4,7 +4,7 @@
         <div class="col-lg-10 col-10 mx-auto mb-5">
             <div class="row">
                 <div class="col-lg-10 mb-1 mx-auto">
-                    <input type="text" placeholder="Enter Group Name" required
+                    <input type="text" placeholder="Enter Group Name" required dir="rtl"
                         name="group_name" class="form-control" />
                 </div>
             </div>

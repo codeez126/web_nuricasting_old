@@ -28,12 +28,18 @@ Route::middleware(['user', 'fireauth'])->group(function () {
     Route::get('/add/casting', [HomeController::class, 'addCasting'])->name('add.casting');
     Route::get('/availability', [HomeController::class, 'userAvailables'])->name('user.available');
     Route::get('/coupons', [HomeController::class, 'coupons'])->name('coupons');
+
     Route::get('/groups', [HomeController::class, 'groups'])->name('groups');
+    Route::post('/create/group', [FirebaseController::class, 'createGroup']);
+    Route::post('/groups/users', [FirebaseController::class, 'groupsUsers'])->name('groups.users');
+    Route::post('/delete/groups/users', [FirebaseController::class, 'groupsUserDelete'])->name('groups.users.delete');
+    
+    
     Route::get('/data', [HomeController::class, 'data'])->name('data');
 
     Route::get('/get/users', [FirebaseController::class, 'getUsers']);
     Route::get('/get/groups', [FirebaseController::class, 'getGroups']);
-    Route::post('/create/group', [FirebaseController::class, 'createGroup']);
+    
     Route::post('/delete/group', [FirebaseController::class, 'deleteGroup']);
     Route::resource('/home/profile', App\Http\Controllers\Auth\ProfileController::class);
 

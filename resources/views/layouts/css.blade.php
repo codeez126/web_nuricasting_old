@@ -1,4 +1,8 @@
 <style>
+    .ml-auto {
+        margin-left: auto;
+    }
+
     .date {
         background: #bbbaba;
         border: none;
@@ -106,12 +110,12 @@
         margin-right: 5px;
     }
 
-    .navbar-nav>li.active{
+    .navbar-nav>li.active {
         background-color: #000;
         border-radius: 12px;
     }
 
-    .navbar-nav>li.active>a{
+    .navbar-nav>li.active>a {
         color: white !important;
     }
 

@@ -9,7 +9,15 @@ trait GetFireBaseModelTrait
 {
     public static function ModelFind($name, $id)
     {
-        $user_detail = app('firebase.firestore')->database()->collection($name)->document($id)->snapshot();
+        try {
+            $collection = app('firebase.firestore')->database()->collection($name)->document($id)->snapshot()->data();
+            return $collection;
+        } catch (Exception $e) {
+            $response['line'] = $e->getLine();
+            $response['message'] = $e->getMessage();
+            $response['location'] = "GetFireBaseModelTrait@ModelFind";
+            return $response;
+        }
     }
 
     public static function Model($name, $condition, $params)
@@ -48,10 +56,9 @@ trait GetFireBaseModelTrait
             $eventRef->set($update);
             return true;
         } catch (Exception $e) {
-            $response['success'] = false;
             $response['line'] = $e->getLine();
             $response['message'] = $e->getMessage();
-            $response['location'] = "GetFireBaseModelTrait@ModelUpdate";
+            $response['location'] = "GetFireBaseModelTrait@ModelCreate";
             return $response;
         }
     }
@@ -59,8 +66,13 @@ trait GetFireBaseModelTrait
     public static function ModelUpdate($name, $id, $data)
     {
         try {
-            $collection = app('firebase.firestore')->database()->collection($name)->document($id)->update([['path' => 'status', 'value' => 'rejected']]);
-            return $collection;
+            $collection = app('firebase.firestore')->database()->collection($name)->document($id);
+            $update = [];
+            foreach ($data as $key => $value) {
+                $update[] = ['path' => $key, 'value' => $value];
+            }
+            $collection->update($update);
+            return true;
         } catch (Exception $e) {
             $response['line'] = $e->getLine();
             $response['message'] = $e->getMessage();
@@ -77,7 +89,7 @@ trait GetFireBaseModelTrait
         } catch (Exception $e) {
             $response['line'] = $e->getLine();
             $response['message'] = $e->getMessage();
-            $response['location'] = "GetFireBaseModelTrait@ModelUpdate";
+            $response['location'] = "GetFireBaseModelTrait@ModelDelete";
             return $response;
         }
     }

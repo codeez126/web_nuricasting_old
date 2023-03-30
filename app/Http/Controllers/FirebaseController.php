@@ -58,9 +58,9 @@ class FirebaseController extends Controller
             'created_at' => $date,
         ];
         $result = self::ModelCreate('groups', $createParams);
-        if (!isset($result['success'])) {
+        if (!isset($result['line'])) {
             $groups = self::Model('groups', false, []);
-            $data = view('groups.group_list',compact('groups'))->render();
+            $data = view('groups.group_list', compact('groups'))->render();
             $response['success'] = true;
             $response['message'] = 'Group created successfully!';
             $response['data'] = $data;
@@ -82,9 +82,9 @@ class FirebaseController extends Controller
             return $validator->errors()->messages();
         }
         $result = self::ModelDelete("groups", $request->group_id);
-        if (!isset($result['success'])) {
+        if (!isset($result['line'])) {
             $groups = self::Model('groups', false, []);
-            $data = view('groups.group_list',compact('groups'))->render();
+            $data = view('groups.group_list', compact('groups'))->render();
             $response['success'] = true;
             $response['message'] = 'Group deleted successfully!';
             $response['data'] = $data;
@@ -94,6 +94,77 @@ class FirebaseController extends Controller
             $response['message'] = 'Something went wrong';
             $response['data'] = $result;
             return response()->json($response);
+        }
+    }
+
+    public function groupsUsers(Request $request)
+    {
+        $group = $request->group;
+        $groupUser = $group['users'];
+        $conditionParams = [];
+        $tempParams['column'] = 'id';
+        $tempParams['value'] = $groupUser;
+        $tempParams['condition'] = 'in';
+        $conditionParams[] = $tempParams;
+        $users = self::Model('users', true, $conditionParams);
+        $data = view('users.groupUserView', compact('users', 'group'))->render();
+        $response['success'] = true;
+        $response['message'] = 'Group Users list!';
+        $response['data'] = $data;
+        return response()->json($response);
+    }
+
+    public function groupsUserDelete(Request $request)
+    {
+        $group = json_decode($request->group, true);
+        $groupId = $group['id'];
+        $group = self::ModelFind("groups", $groupId);
+        $group['id'] = $groupId;
+        $groupUser = $group['users'];
+        $userId = $request->userId;
+        $finalUserArray = [];
+        foreach ($groupUser as $user) {
+            if ($user != $userId) {
+                $finalUserArray[] = $user;
+            }
+        }
+        if (sizeof($finalUserArray) < 1) {
+            $result = self::ModelDelete("groups", $groupId);
+            if (!isset($result['line'])) {
+                $groups = self::Model('groups', false, []);
+                $data = view('groups.group_list', compact('groups'))->render();
+                $response['success'] = true;
+                $response['message'] = 'Group deleted successfully!';
+                $response['data'] = $data;
+                $response['type'] = 'delete';
+                return response()->json($response);
+            } else {
+                $response['success'] = false;
+                $response['message'] = 'Error while deleting group';
+                $response['data'] = $result;
+                return response()->json($response);
+            }
+        } else {
+            $postArray = ['users' => $finalUserArray];
+            $result = self::ModelUpdate('groups', $groupId, $postArray);
+            if (!isset($result['line'])) {
+                $conditionParams = [];
+                $tempParams['column'] = 'id';
+                $tempParams['value'] = $finalUserArray;
+                $tempParams['condition'] = 'in';
+                $conditionParams[] = $tempParams;
+                $users = self::Model('users', true, $conditionParams);
+                $data = view('users.groupUserView', compact('users', 'group'))->render();
+                $response['success'] = true;
+                $response['message'] = 'User deleted successfully!';
+                $response['data'] = $data;
+                return response()->json($response);
+            } else {
+                $response['success'] = false;
+                $response['message'] = 'Error while deleting user';
+                $response['data'] = $result;
+                return response()->json($response);
+            }
         }
     }
 }

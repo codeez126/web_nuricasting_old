@@ -27,5 +27,68 @@
                 </div>
             </div>
         </div>
+        <div class="modal fade" id="group-view-modal" role="dialog">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">User List</h4>
+                        <button style="all: unset;font-size: 30px;cursor: pointer;" type="button" class="close"
+                            onclick="closeModel('group-view-modal')">&times;</button>
+                    </div>
+                    <div id="user_list" class="modal-body">
+
+                    </div>
+                    <div class="modal-footer">
+                        <button style="color:#000 !important;" type="button" class="btn btn-default"
+                        onclick="closeModel('group-view-modal')">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
+<script>
+    function openGroupView(group) {
+        $('.bg-text').show();
+        $.ajax({
+            url: "/groups/users",
+            data: {
+                'group': group
+            },
+            type: 'POST'
+        }).done(function(data) {
+            if (data.success == true) {
+                $("#group-view-modal").modal('toggle');
+                $("#user_list").html("");
+                $("#user_list").html(data.data);
+            } else {
+                alert(data.message);
+            }
+            $('.bg-text').hide();
+        });
+    }
+
+    function deleteGroupUser(userId, group) {
+        $('.bg-text').show();
+        $.ajax({
+            url: "/delete/groups/users",
+            data: {
+                'group': group,
+                'userId': userId
+            },
+            type: 'POST'
+        }).done(function(data) {
+            if (data.success == true && data.type == 'delete') {
+                $("#group_list").html("");
+                $("#group_list").html(data.data);
+                $("#group-view-modal").modal('hide');
+            } else if (data.success == true) {
+                $("#user_list").html("");
+                $("#user_list").html(data.data);
+            }
+            $('.bg-text').hide();
+            alert(data.message);
+
+        });
+    }
+</script>
