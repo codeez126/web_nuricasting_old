@@ -98,15 +98,15 @@
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">User List</h4>
+                    <h4 class="modal-title">Group List</h4>
                     <button style="all: unset;font-size: 30px;" type="button" class="close"
                         data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
                     <select class="form-control" name="users[]" multiple id="cities">
-                        @foreach ($accepted_user as $accept_user)
-                            <option value="{{ $accept_user['token'] }}">
-                                {{ $accept_user['name'] }}</option>
+                        @foreach ($groups as $group)
+                            <option value="{{ $group['id'] }}">
+                                {{ $group['name'] }}</option>
                         @endforeach
                     </select>
                 </div>

@@ -53,6 +53,7 @@ trait GetFireBaseModelTrait
             foreach ($data as $key => $value) {
                 $update[$key] = $value;
             }
+            $update['id'] = $eventRef->id();
             $eventRef->set($update);
             return true;
         } catch (Exception $e) {
