@@ -55,6 +55,10 @@
                                     <div>{{ $user_available['paymentType'] }} </div> : <div>
                                         תַשְׁלוּם </div>
                                 </div> <br>
+                                <div class="user_detail onLine">
+                                    <div>{{ $user_available['phone'] }} </div> : <div>
+                                        טלפון </div>
+                                </div> <br>
 
                             </div>
                         </div>

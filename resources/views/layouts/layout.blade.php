@@ -29,44 +29,50 @@ $active_tab = \Request::path();
         <!-- Navbar content -->
         {{-- Casting --}}
         {{-- <a class="navbar-brand" href="#">ליהוקים</a> --}}
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown"
+        <button class="navbar-toggler mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
             aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
+
+        {{-- <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
+            <span class="navbar-toggler-icon"></span>
+        </button> --}}
+
         <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
             <ul class="navbar-nav">
                 {{-- Users Data --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'data' ? 'active' : '' }}"
+                <li class="nav-item light_background px-3 py-2 mx-2 mb-2 {{ $active_tab == 'data' ? 'active' : '' }}"
                     style="cursor: pointer;">
                     <a class="nav-link" href="{{ route('data') }}">נתונים</a>
                 </li>
                 {{-- Groups --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'groups' ? 'active' : '' }}"
+                <li class="nav-item light_background px-3 py-2 mx-2 mb-2 {{ $active_tab == 'groups' ? 'active' : '' }}"
                     style="cursor: pointer;">
                     <a class="nav-link" href="{{ route('groups') }}">Groups</a>
                 </li>
                 {{-- Coupon --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'coupons' ? 'active' : '' }}"
+                <li class="nav-item light_background px-3 py-2 mx-2 mb-2 {{ $active_tab == 'coupons' ? 'active' : '' }}"
                     style="cursor: pointer;">
                     <a class="nav-link" href="{{ route('coupons') }}">קופונים</a>
                 </li>
                 {{-- User availability --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'availability' ? 'active' : '' }}"
+                <li class="nav-item light_background px-3 py-2 mx-2 mb-2 {{ $active_tab == 'availability' ? 'active' : '' }}"
                     style="cursor: pointer;">
                     <a class="nav-link" href="{{ route('user.available') }}">זמינות</a>
                 </li>
                 {{-- Casting --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'casting' ? 'active' : '' }}"
+                <li class="nav-item light_background px-3 py-2 mx-2 mb-2 {{ $active_tab == 'casting' ? 'active' : '' }}"
                     style="cursor: pointer;">
                     <a class="nav-link" href="{{ route('casting') }}">ליהוקים</a>
                 </li>
                 {{-- Add Casting --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'add/casting' ? 'active' : '' }}"
+                <li class="nav-item light_background px-3 py-2 mx-2 mb-2 {{ $active_tab == 'add/casting' ? 'active' : '' }}"
                     style="cursor: pointer;">
                     <a class="nav-link" href="{{ route('add.casting') }}">הוסף ליהוק</a>
                 </li>
                 {{-- User Authorization --}}
-                <li class="nav-item light_background px-3 py-2 mx-2 {{ $active_tab == 'home' ? 'active' : '' }}"
+                <li class="nav-item light_background px-3 py-2 mx-2 mb-2 {{ $active_tab == 'home' ? 'active' : '' }}"
                     style="cursor: pointer;">
                     <a class="nav-link" href="{{ route('home') }}">אישור משתמשים</a>
                 </li>
@@ -190,8 +196,8 @@ $active_tab = \Request::path();
             });
         }
 
-        function closeModel(id){
-            $("#"+id).modal('hide');
+        function closeModel(id) {
+            $("#" + id).modal('hide');
         }
 
         $('.addName').on('click', function() {

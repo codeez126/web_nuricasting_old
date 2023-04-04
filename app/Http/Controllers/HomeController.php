@@ -132,6 +132,7 @@ class HomeController extends FirebaseController
                 $payment_users[$i]['event_id'] = $event_id;
                 $payment_users[$i]['paymentType'] = (isset($payment_type[1])) ? $payment_type[1] : '';
                 $payment_users[$i]['price'] = $userFromEvent['price'];
+                $payment_users[$i]['phone'] = $userFromEvent['phone'];
 
                 $i++;
             }
@@ -164,6 +165,7 @@ class HomeController extends FirebaseController
                 $paid_users[$j]['shose'] = $e_userFromEvent['shose'];
                 $paid_users[$j]['custom_name'] = $e_userFromEvent['custom_name'];
                 $paid_users[$j]['user_id'] = $e_userFromEvent['id'];
+                $paid_users[$j]['phone'] = $e_userFromEvent['phone'];
                 $paid_users[$j]['event_id'] = $event_id;
                 $paid_users[$j]['paymentType'] = (isset($payment_type[1])) ? $payment_type[1] : '';
                 $j++;
@@ -331,6 +333,7 @@ class HomeController extends FirebaseController
                             <div class="user_detail onLine"><div>' . $user_available["short"] . '</div> : <div> מכנס   </div></div>  <br>
                             <div class="user_detail onLine"><div>' . $user_available["shose"] . '</div> <div> נעליים  </div>  </div>  <br>
                             <div class="user_detail onLine"><div>' . $user_available["custom_name"] . '</div> : <div> תיאור משתמש  </div> </div>  <br>
+                            <div class="user_detail onLine"><div>' . $user_available["phone"] . '</div> : <div> טלפון  </div> </div>  <br>
                         </div>
                     </div>
                 </div>

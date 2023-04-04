@@ -70,9 +70,13 @@
                                             <div>{{ $joined['shose'] }}</div> : <div> נעליים </div>
                                         </div> <br>
                                         <div class="user_detail onLine">
+                                            <div>{{ $joined['phone'] }}</div> : <div> טלפון </div>
+                                        </div> <br>
+                                        <div class="user_detail onLine">
                                             <div>{{ $joined['custom_name'] }} </div> : <div> תיאור
                                                 משתמש </div>
                                         </div>
+                                        
                                     </div>
                                 </div>
                             </div>
@@ -153,6 +157,9 @@
                                             </div>
                                         </div> <br>
                                         <div class="user_detail onLine">
+                                            <div>{{ $payment_user['phone'] }}</div> : <div> טלפון </div>
+                                        </div> <br>
+                                        <div class="user_detail onLine">
                                             <div>{{ $payment_user['custom_name'] }} </div> : <div>
                                                 תיאור משתמש </div>
                                         </div> <br>
@@ -225,6 +232,9 @@
                                             <div class="user_detail onLine">
                                                 <div> </div>{{ $paid_user['shose'] }} : <div>
                                                     נעליים </div>
+                                            </div> <br>
+                                            <div class="user_detail onLine">
+                                                <div>{{ $paid_user['phone'] }}</div> : <div> טלפון </div>
                                             </div> <br>
                                             <div class="user_detail onLine">
                                                 <div> </div>{{ $paid_user['custom_name'] }} : <div>
