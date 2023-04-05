@@ -650,8 +650,16 @@ class HomeController extends FirebaseController
         $date =  strtotime($request->date);
         if ($request->status == 'complete') {
             $current_date_time = date('Y-m-d H.i.s');
-
             $completion_time = strtotime($current_date_time);
+            $users  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->documents();
+            foreach ($users as $user) {
+                if ($user['event_status'] == 'rejected') {
+                    $fcm = $user['token'];
+                    $title = "Nuri Casting";
+                    $body = " לצערינו- לא התקבלת ליום הצילום הנ״ל, נשמח שתגיש מועמדויות נוספות בהמשך! ";
+                    $this->sendNotification($fcm, $title, $body);
+                }
+            }
         } else {
             $completion_time = 0;
         }
@@ -668,7 +676,7 @@ class HomeController extends FirebaseController
             ['path' => 'completion_time', 'value' => $completion_time],
         ];
         $events = app('firebase.firestore')->database()->collection('events')->document($event_id)->update($update_array);
-        return redirect('/home');
+        return redirect('/casting');
     }
     public function reject_user(Request $request)
     {
@@ -723,7 +731,12 @@ class HomeController extends FirebaseController
         if ($key !== false) {
             $users_status[$key]['status'] = 'rejected';
             $student = app('firebase.firestore')->database()->collection('events')->document($event_id)->update([['path' => 'users_status', 'value' => $users_status]]);
-            $users  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->update([['path' => 'event_status', 'value' => 'rejected']]);
+            app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->update([['path' => 'event_status', 'value' => 'rejected']]);
+            $user  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->snapshot()->data();
+            $fcm = $user['token'];
+            $title = "Nuri Casting";
+            $body = " לצערינו- לא התקבלת ליום הצילום הנ״ל, נשמח שתגיש מועמדויות נוספות בהמשך! ";
+            $this->sendNotification($fcm, $title, $body);
         }
         $msg =  'User Rejected Successfully';
         return response()->json(array('msg' => $msg), 200);
@@ -737,7 +750,7 @@ class HomeController extends FirebaseController
         $users_status = $event->data()['users_status'];
 
         $array = array();
-        
+
         $key = array_search($user_id, array_column($users_status, 'id'));
         if ($key !== false) {
             $users_status[$key]['status'] = 'approved';
