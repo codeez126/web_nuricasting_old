@@ -293,6 +293,12 @@ $active_tab = \Request::path();
             selectAll: true,
             search: true
         });
+        $('#groups').multiselect({
+            columns: 1,
+            placeholder: 'בחר משתמש',
+            selectAll: true,
+            search: true
+        });
     </script>
     <script>
         $('select.filter').change(function() {
