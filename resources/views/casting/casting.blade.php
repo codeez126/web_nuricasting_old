@@ -16,22 +16,13 @@
                                         <b>{{ date('d.m.Y', strtotime('+1 hours', $event['date'])) }} </b>
                                     </h3>
                                 </div>
-                                <div class="col-lg-6 text-end mobileUserBtn">
-                                    <form method="post" action="{{ route('users-event') }}">
-                                        @csrf
-                                        <input type="hidden" value="{{ $event['event_id'] }}" name="event_id" />
-                                        <h3><b><button style="all: unset;" type="submit">בקשות משתמשים <i
-                                                        class="fa fa-user" aria-hidden="true"></i></button>
-                                            </b> </h3>
-                                    </form>
+                                <div class="col-lg-6 text-end mobileUserBtn cursor-pointer">
+                                    <a class="nav-link" href="{{ route('users-event', $event['event_id']) }}">בקשות
+                                        משתמשים<i class="fa fa-user" style="margin-left: 10px;" aria-hidden="true"></i></a>
                                 </div>
-                                <div class="col-lg-6 text-start mobileUserBtn">
-                                    <form method="post" action="{{ route('edit-event') }}">
-                                        @csrf
-                                        <input type="hidden" value="{{ $event['event_id'] }}" name="event_id" />
-                                        <h3><b><button style="all: unset;" type="submit">עריכה<i
-                                                        class="fa fa-edit"></i></button> </b> </h3>
-                                    </form>
+                                <div class="col-lg-6 text-start mobileUserBtn cursor-pointer">
+                                    <a class="nav-link" href="{{ route('edit-event', $event['event_id']) }}">עריכה<i
+                                            class="fa fa-edit" style="margin-left: 10px;" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>

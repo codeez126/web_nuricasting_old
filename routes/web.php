@@ -45,14 +45,14 @@ Route::middleware(['user', 'fireauth'])->group(function () {
 
     Route::post('public/newevent/', [HomeController::class, 'create_events'])->name('newevent');
     Route::post('public/newcoupon/', [HomeController::class, 'create_coupon']);
-    Route::post('public/edit-event/', [HomeController::class, 'edit_event'])->name('edit-event');
+    Route::get('/event/edit/{id?}', [HomeController::class, 'edit_event'])->name('edit-event');
     Route::post('public/update-event/', [HomeController::class, 'update_event'])->name('update-event');
     Route::post('public/reject_user/', [HomeController::class, 'reject_user']);
     Route::post('public/accept_user/', [HomeController::class, 'accept_user']);
     Route::post('public/custom_username/', [HomeController::class, 'custom_username']);
-    Route::post('public/users-event/', [HomeController::class, 'user_event'])->name('users-event');
-    Route::post('public/reject_user_for_event/', [HomeController::class, 'reject_user_for_event']);
-    Route::post('public/accept_user_for_event/', [HomeController::class, 'accept_user_for_event']);
+    Route::get('/event/users/{id?}', [HomeController::class, 'user_event'])->name('users-event');
+    Route::post('public/reject_user_for_event/', [HomeController::class, 'reject_user_for_event'])->name("reject-user");
+    Route::post('public/accept_user_for_event/', [HomeController::class, 'accept_user_for_event'])->name("accept-user");
     Route::post('public/delete_coupon/', [HomeController::class, 'delete_coupon']);
     Route::get('public/joined_user_pdf/', [HomeController::class, 'joined_user_pdf']);
     Route::get('public/joined_paid_user_pdf/', [HomeController::class, 'joined_user_paid_pdf']);

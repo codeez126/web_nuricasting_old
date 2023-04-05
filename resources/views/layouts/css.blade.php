@@ -3,6 +3,10 @@
         margin-left: auto;
     }
 
+    .cursor-pointer{
+        cursor: pointer;
+    }
+
     .date {
         background: #bbbaba;
         border: none;

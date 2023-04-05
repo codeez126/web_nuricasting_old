@@ -638,12 +638,11 @@ class HomeController extends FirebaseController
         $msg =  'Coupon Removed Successfully';
         return response()->json(array('msg' => $msg), 200);
     }
-    public function edit_event(Request $request)
+    public function edit_event($evenet_id)
     {
-        $event_id = $request->event_id;
-        $event_detail = app('firebase.firestore')->database()->collection('events')->document($event_id)->snapshot();
+        $event_detail = app('firebase.firestore')->database()->collection('events')->document($evenet_id)->snapshot();
 
-        return view('edit-event', compact('event_detail'));
+        return view('casting.edit-event', compact('event_detail'));
     }
     public function update_event(Request $request)
     {
@@ -707,12 +706,11 @@ class HomeController extends FirebaseController
         $msg =  'User Title Updated Successfully';
         return response()->json(array('msg' => $msg), 200);
     }
-    public function user_event(Request $request)
+    public function user_event($event_id)
     {
-        $event_id = $request->event_id;
         $event = app('firebase.firestore')->database()->collection('events')->document($event_id)->snapshot();
         $users  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->documents();
-        return view('user-event', compact('event', 'users'));
+        return view('casting.user-event', compact('event', 'users'));
     }
     public function reject_user_for_event(Request $request)
     {
@@ -725,7 +723,7 @@ class HomeController extends FirebaseController
         if ($key !== false) {
             $users_status[$key]['status'] = 'rejected';
             $student = app('firebase.firestore')->database()->collection('events')->document($event_id)->update([['path' => 'users_status', 'value' => $users_status]]);
-            $users  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->update([['path' => 'status', 'value' => 'rejected']]);
+            $users  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->update([['path' => 'event_status', 'value' => 'rejected']]);
         }
         $msg =  'User Rejected Successfully';
         return response()->json(array('msg' => $msg), 200);
@@ -739,10 +737,9 @@ class HomeController extends FirebaseController
         $users_status = $event->data()['users_status'];
 
         $array = array();
-
+        
         $key = array_search($user_id, array_column($users_status, 'id'));
         if ($key !== false) {
-
             $users_status[$key]['status'] = 'approved';
             $student = app('firebase.firestore')->database()->collection('events')->document($event_id)->update([['path' => 'users_status', 'value' => $users_status]]);
             $users   = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->update([['path' => 'event_status', 'value' => 'approved']]);
