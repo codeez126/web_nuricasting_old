@@ -357,14 +357,14 @@
                                                         font-size: 25px;
                                                         margin-left: 20px;"
                                                             class="{{ $user['event_status'] == 'approved' ? 'd-block' : 'd-none' }}">
-                                                            Approved</div>
+                                                            אושר</div>
                                                     @endif
                                                     @if ($user['event_status'] == 'rejected' || empty($user['event_status']))
                                                         <div style="    align-self: center;
                                                         font-size: 25px;
                                                         margin-right: 20px;"
                                                             class="{{ $user['event_status'] == 'rejected' ? 'd-block' : 'd-none' }}">
-                                                            Rejected</div>
+                                                            נדחה</div>
                                                         <button style="cursor: pointer; background: none; border: none;"
                                                             onclick="acceptUserForEvent('{{ $user['id'] }}','{{ $event->data()['event_id'] }}')"
                                                             type="button" style="all: unset">

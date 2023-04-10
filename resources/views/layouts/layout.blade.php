@@ -44,7 +44,7 @@ $active_tab = \Request::path();
                 {{-- Groups --}}
                 <li class="nav-item light_background px-3 py-2 mx-2 mb-2 {{ $active_tab == 'groups' ? 'active' : '' }}"
                     style="cursor: pointer;">
-                    <a class="nav-link" href="{{ route('groups') }}">Groups</a>
+                    <a class="nav-link" href="{{ route('groups') }}">התראה לקבוצה</a>
                 </li>
                 {{-- Coupon --}}
                 <li class="nav-item light_background px-3 py-2 mx-2 mb-2 {{ $active_tab == 'coupons' ? 'active' : '' }}"

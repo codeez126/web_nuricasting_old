@@ -664,7 +664,7 @@ class HomeController extends FirebaseController
             $completion_time = strtotime($current_date_time);
             $users  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->documents();
             foreach ($users as $user) {
-                if ($user['event_status'] == 'rejected') {
+                if ($user['event_status'] == 'pending') {
                     $fcm = $user['token'];
                     $title = "Nuri Casting";
                     $body = " לצערינו- לא התקבלת ליום הצילום הנ״ל, נשמח שתגיש מועמדויות נוספות בהמשך! ";
@@ -770,7 +770,7 @@ class HomeController extends FirebaseController
             $user    = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->snapshot();
             $fcm     = $user->data()['token'];
             $title   = "Nuri Casting";
-            $body    = "!בקשתך להשתתפות ביום הצילום אושרה";
+            $body    = "בקשתך להשתתפות ביום הצילום אושרה";
             $this->sendNotification($fcm, $title, $body);
         }
         $msg =  'User Approved Successfully';
