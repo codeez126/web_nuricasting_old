@@ -114,7 +114,7 @@
                     </div>
                     <div class="modal-footer">
                         <button style="color:#000 !important;" type="button" class="btn btn-default"
-                            data-dismiss="modal">Done</button>
+                            data-dismiss="modal">אישור</button>
                     </div>
                 </div>
             </div>
@@ -137,7 +137,7 @@
                     </div>
                     <div class="modal-footer">
                         <button style="color:#000 !important;" type="button" class="btn btn-default"
-                            data-dismiss="modal">Done</button>
+                            data-dismiss="modal">אישור</button>
                     </div>
                 </div>
             </div>

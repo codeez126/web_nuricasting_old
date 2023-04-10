@@ -6,7 +6,7 @@
                 <li class="active dark_background"><a style="color:#fff !important;" data-toggle="pill" href="#group_list">List
                     </a></li>
                 <li class="dark_background"><a style="color:#fff !important;" data-toggle="pill"
-                        href="#group_create">Create</a></li>
+                        href="#group_create">יצירת קבוצה</a></li>
             </ul>
             <div class="tab-content">
                 <div id="group_list" class="tab-pane active ">
@@ -40,7 +40,7 @@
                     </div>
                     <div class="modal-footer">
                         <button style="color:#000 !important;" type="button" class="btn btn-default"
-                        onclick="closeModel('group-view-modal')">Done</button>
+                        onclick="closeModel('group-view-modal')">אישור</button>
                     </div>
                 </div>
             </div>

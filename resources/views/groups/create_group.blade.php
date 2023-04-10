@@ -4,7 +4,7 @@
         <div class="col-lg-10 col-10 mx-auto mb-5">
             <div class="row">
                 <div class="col-lg-10 mb-1 mx-auto">
-                    <input type="text" placeholder="Enter Group Name" required dir="rtl"
+                    <input type="text" placeholder="שם הקבוצה" required dir="rtl"
                         name="group_name" class="form-control" />
                 </div>
             </div>
@@ -24,6 +24,6 @@
         </div>
     </div>
     <div class="mx-auto text-center">
-        <button style="color:#ebe3e3 !important;" type="submit" class="btn btn-default dark_background">Done</button>
+        <button style="color:#ebe3e3 !important;" type="submit" class="btn btn-default dark_background">אישור</button>
     </div>
 </form>
