@@ -66,13 +66,11 @@
                             <div class=" row justify-content-end mt-2">
                                 <div class="col-lg-2">
                                     <button type="button" class=" input form-control" data-id="" data-toggle="modal"
-                                        data-target="#userListSearch"> התראה ליוזר
-                                        ספציפי</button>
+                                        data-target="#userListSearch"> רשימת משתמשים </button>
                                 </div>
                                 <div class="col-lg-2">
                                     <button type="button" class=" input form-control" data-id="" data-toggle="modal"
-                                        data-target="#groupListSearch"> התראה ליוזר
-                                        ספציפי</button>
+                                        data-target="#groupListSearch"> רשימת קבוצות </button>
                                 </div>
 
                             </div>
@@ -100,7 +98,7 @@
             <div class="modal-dialog modal-sm">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">User List</h4>
+                        <h4 class="modal-title">רשימת משתמשים</h4>
                         <button style="all: unset;font-size: 30px;" type="button" class="close"
                             data-dismiss="modal">&times;</button>
                     </div>
@@ -123,7 +121,7 @@
             <div class="modal-dialog modal-sm">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Group List</h4>
+                        <h4 class="modal-title">רשימת קבוצות</h4>
                         <button style="all: unset;font-size: 30px;" type="button" class="close"
                             data-dismiss="modal">&times;</button>
                     </div>

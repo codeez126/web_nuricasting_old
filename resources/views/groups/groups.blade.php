@@ -31,7 +31,7 @@
             <div class="modal-dialog modal-sm">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">User List</h4>
+                        <h4 class="modal-title">רשימת משתמשים</h4>
                         <button style="all: unset;font-size: 30px;cursor: pointer;" type="button" class="close"
                             onclick="closeModel('group-view-modal')">&times;</button>
                     </div>
