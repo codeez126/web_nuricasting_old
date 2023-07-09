@@ -50,7 +50,7 @@
         <td style="padding-left: 10px;">{{$userFromEvent['short']}}</td>
         <td style="padding-left: 10px;">{{$userFromEvent['shose']}}</td>
         <td style="padding-left: 10px;">{{$userFromEvent['custom_name']}}</td>
-        <td style="padding-left: 10px;">{{$userFromEvent['price']}}</td>
+        <td style="padding-left: 10px;">{{isset($userFromEvent['price'])?$userFromEvent['price']:0}}</td>
         <td style="padding-left: 10px;"><a href="{{$userFromEvent['imageUrl']}}">View</a></td>
         
     </tr>

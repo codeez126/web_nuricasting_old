@@ -12,6 +12,7 @@ use Carbon\Carbon;
 use DateTime;
 use Exception;
 use  PDF;
+use ZipArchive;
 
 class HomeController extends FirebaseController
 {
@@ -51,8 +52,15 @@ class HomeController extends FirebaseController
         try {
             $events = app('firebase.firestore')->database()->collection('events')->documents();
             $event_array = [];
-            foreach ($events as $event) {
-                array_push($event_array, $event->data());
+            foreach ($events as $key => $event) {
+                // dd(strtotime(date('d.m.Y',strtotime('2023-06-07'))),date('d.m.Y',strtotime('2023-06-07')));
+                $date = date('d.m.Y', strtotime('+1 hours', $event['date']));
+                $date1 = new DateTime($date);
+                $date2 = new DateTime();
+                $interval = $date1->diff($date2);
+                if ($interval->y < 1 && $interval->m < 1) {
+                    array_push($event_array, $event->data());
+                }
             }
             $events = $event_array;
             return view('casting.casting', compact('events'));
@@ -1197,13 +1205,30 @@ class HomeController extends FirebaseController
         $events = app('firebase.firestore')->database()->collection('events/' . $evenet_id . '/users')->documents();
         $zip_file = $evenet_id . '.zip';
         $path = public_path('assets/export/' . $evenet_id);
-        if(is_dir($path)){
+        if (is_dir($path)) {
             array_map('unlink', glob("$path/*.*"));
             rmdir($path);
         }
+        mkdir($path, 0777, true);
         $zipPath = $path . '/' . $zip_file;
-        $zip = new \ZipArchive();
-        $zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
+        $ZIP_ERROR = [
+            ZipArchive::ER_EXISTS => 'File already exists.',
+            ZipArchive::ER_INCONS => 'Zip archive inconsistent.',
+            ZipArchive::ER_INVAL => 'Invalid argument.',
+            ZipArchive::ER_MEMORY => 'Malloc failure.',
+            ZipArchive::ER_NOENT => 'No such file.',
+            ZipArchive::ER_NOZIP => 'Not a zip archive.',
+            ZipArchive::ER_OPEN => "Can't open file.",
+            ZipArchive::ER_READ => 'Read error.',
+            ZipArchive::ER_SEEK => 'Seek error.',
+        ];
+        $zip = new ZipArchive();
+        $result_code = $zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE);
+        if ($result_code !== TRUE) {
+            $msg = isset($ZIP_ERROR[$result_code]) ? $ZIP_ERROR[$result_code] : 'Unknown error.';
+            return ['error' => $msg];
+            die("An error occurred creating your ZIP file.");
+        }
         foreach ($events as $event) {
             $image = $event->data()['imageUrl'];
             $name = pathinfo(parse_url($image)['path'], PATHINFO_FILENAME);
@@ -1213,8 +1238,7 @@ class HomeController extends FirebaseController
             try {
                 file_put_contents($image_path_name, fopen($image, 'r'));
             } catch (Exception $e) {
-                mkdir($path, 0777, true);
-                file_put_contents($image_path_name, fopen($image, 'r'));
+                dd($e->getMessage());
             }
             $zip->addFile($image_path_name, $image_name);
         }

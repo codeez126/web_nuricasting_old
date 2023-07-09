@@ -563,6 +563,7 @@ $active_tab = request()->type;
                                     </div>
                                 </div>
                             </div>
+                        </div>
                     </form>
                 </div>
                 </form>
@@ -696,31 +697,6 @@ $active_tab = request()->type;
         </div>
     </div>
     <!-- Modal -->
-
-    <div class="modal fade" id="myModal" role="dialog">
-        <form class="UserName" method="post" action="">
-            <div class="modal-dialog modal-sm">
-                <div class="modal-content">
-                    <div class="modal-header">
-
-                        <h4 class="modal-title">תן כותרת למשתמש </h4>
-                        <button style="all: unset;font-size: 30px;" type="button" class="close"
-                            data-dismiss="modal">&times;</button>
-                    </div>
-                    <div class="modal-body">
-                        <input type="hidden" name="uid" id="uid" value="" />
-                        <input required type="text" name="u_name" id="u_name" class="form-control" />
-                    </div>
-                    <div class="modal-footer">
-                        <button style="color:#000 !important;" type="submit" class="btn btn-default">אישור</button>
-                        <button style="color:#000 !important;" type="button" class="btn btn-default"
-                            data-dismiss="modal">ביטול</button>
-                    </div>
-                </div>
-            </div>
-        </form>
-    </div>
-
     <script>
         $(document).ready(function() {
             $.ajaxSetup({
@@ -834,29 +810,6 @@ $active_tab = request()->type;
                 alert(data.msg);
             });
         }
-
-        $('.addName').on('click', function() {
-            var id = $(this).attr('data-id');
-            $("#uid").val(id);
-        });
-        $(".UserName").on('submit', function(e) {
-            $('.bg-text').show();
-            e.preventDefault();
-            var id = $('#uid').val();
-            var name = $('#u_name').val();
-            $("#myModal").hide();
-            $.ajax({
-                url: "public/custom_username",
-                data: {
-                    id: id,
-                    name: name
-                },
-                type: 'POST'
-            }).done(function(data) {
-                alert(data.msg);
-                location.reload();
-            });
-        });
 
         $(".addCoupon").on('submit', function(e) {
             $('.bg-text').show();
