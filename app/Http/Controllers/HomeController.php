@@ -10,6 +10,7 @@ use Kreait\Firebase\Exception\FirebaseException;
 use Illuminate\Support\Facades\Session;
 use Carbon\Carbon;
 use DateTime;
+use Exception;
 use  PDF;
 
 class HomeController extends FirebaseController
@@ -49,7 +50,33 @@ class HomeController extends FirebaseController
     {
         try {
             $events = app('firebase.firestore')->database()->collection('events')->documents();
+            $event_array = [];
+            foreach ($events as $event) {
+                array_push($event_array, $event->data());
+            }
+            $events = $event_array;
             return view('casting.casting', compact('events'));
+        } catch (\Exception $e) {
+            return $e;
+        }
+    }
+
+    public function castingFilter(Request $request)
+    {
+        $status = $request->status;
+        try {
+            $conditionParams = [];
+            $tempParams['column'] = 'status';
+            $tempParams['value'] = $status;
+            $tempParams['condition'] = '=';
+            $conditionParams[] = $tempParams;
+            $events = self::Model('events', true, $conditionParams);
+            // dd($events);
+            $data = view('casting.events', compact('events'))->render();
+            $response['success'] = true;
+            $response['message'] = 'Filter applied successfully!';
+            $response['data'] = $data;
+            return response()->json($response);
         } catch (\Exception $e) {
             return $e;
         }
@@ -95,6 +122,70 @@ class HomeController extends FirebaseController
     }
 
     public function data()
+    {
+        $events = app('firebase.firestore')->database()->collection('events')->documents();
+        $joined_user = app('firebase.firestore')->database()->collection('users')->where('status', '=', 'accepted')->documents();
+        $payment_users = array();
+        $paid_users = array();
+        $i = 1;
+
+        foreach ($events as $event) {
+            $event_id = $event['event_id'];
+            $event_name = $event['name'];
+            $event_date = $event['date'];
+            // ->where('isPaid', '=', FALSE)
+            $usersFromEvent  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->documents();
+            foreach ($usersFromEvent as $key => $userFromEvent) {
+                $payment_type = explode("_", $userFromEvent['paymentType']);
+                $dob =  date('Y-m-d', $userFromEvent['birth']);
+                $event_date_changed =  date('Y-m-d', $event_date);
+                $date = new DateTime($dob);
+                $now = new DateTime();
+                $interval = $now->diff($date);
+                if ($userFromEvent['isPaid'] == FALSE) {
+                    $payment_users[$key]['name'] = $userFromEvent['name'];
+                    $payment_users[$key]['years'] = $interval->y;
+                    $payment_users[$key]['event_name'] = $event_name;
+                    $payment_users[$key]['event_date'] = $event_date_changed;
+                    $payment_users[$key]['img'] = $userFromEvent['imageUrl'];
+                    $payment_users[$key]['dob'] = $dob;
+                    $payment_users[$key]['city'] = $userFromEvent['city'];
+                    $payment_users[$key]['height'] = $userFromEvent['height'];
+                    $payment_users[$key]['gender'] = $userFromEvent['gender'];
+                    $payment_users[$key]['shirt'] = $userFromEvent['shirt'];
+                    $payment_users[$key]['short'] = $userFromEvent['short'];
+                    $payment_users[$key]['shose'] = $userFromEvent['shose'];
+                    $payment_users[$key]['custom_name'] = $userFromEvent['custom_name'];
+                    $payment_users[$key]['user_id'] = $userFromEvent['id'];
+                    $payment_users[$key]['event_id'] = $event_id;
+                    $payment_users[$key]['paymentType'] = (isset($payment_type[1])) ? $payment_type[1] : '';
+                    $payment_users[$key]['price'] = $userFromEvent['price'];
+                    $payment_users[$key]['phone'] = $userFromEvent['phone'];
+                } elseif ($userFromEvent['isPaid'] == TRUE) {
+                    $paid_users[$key]['name'] = $userFromEvent['name'];
+                    $paid_users[$key]['event_name'] = $event_name;
+                    $paid_users[$key]['event_date'] = $event_date_changed;
+                    $paid_users[$key]['years'] = $interval->y;
+                    $paid_users[$key]['img'] = $userFromEvent['imageUrl'];
+                    $paid_users[$key]['dob'] = $dob;
+                    $paid_users[$key]['city'] = $userFromEvent['city'];
+                    $paid_users[$key]['height'] = $userFromEvent['height'];
+                    $paid_users[$key]['gender'] = $userFromEvent['gender'];
+                    $paid_users[$key]['shirt'] = $userFromEvent['shirt'];
+                    $paid_users[$key]['short'] = $userFromEvent['short'];
+                    $paid_users[$key]['shose'] = $userFromEvent['shose'];
+                    $paid_users[$key]['custom_name'] = $userFromEvent['custom_name'];
+                    $paid_users[$key]['user_id'] = $userFromEvent['id'];
+                    $paid_users[$key]['phone'] = $userFromEvent['phone'];
+                    $paid_users[$key]['event_id'] = $event_id;
+                    $paid_users[$key]['paymentType'] = (isset($payment_type[1])) ? $payment_type[1] : '';
+                }
+            }
+        }
+        return view('users.users_list', compact('joined_user', 'payment_users', 'paid_users'));
+    }
+
+    public function dataOld()
     {
         $events = app('firebase.firestore')->database()->collection('events')->documents();
         $joined_user = app('firebase.firestore')->database()->collection('users')->where('status', '=', 'accepted')->documents();
@@ -1094,12 +1185,41 @@ class HomeController extends FirebaseController
     }
     public function user_event_request_pdf()
     {
-        $getQueryString = \Request::fullUrl();
         $evenet_id = request()->event;
         $data['usersFromEvent'] = app('firebase.firestore')->database()->collection('events/' . $evenet_id . '/users')->documents();
 
         $pdf = PDF::loadView('event_user_pdf', $data);
         return $pdf->download('users_request_by_event.pdf');
+    }
+    public function user_event_request_images()
+    {
+        $evenet_id = request()->event;
+        $events = app('firebase.firestore')->database()->collection('events/' . $evenet_id . '/users')->documents();
+        $zip_file = $evenet_id . '.zip';
+        $path = public_path('assets/export/' . $evenet_id);
+        if(is_dir($path)){
+            array_map('unlink', glob("$path/*.*"));
+            rmdir($path);
+        }
+        $zipPath = $path . '/' . $zip_file;
+        $zip = new \ZipArchive();
+        $zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
+        foreach ($events as $event) {
+            $image = $event->data()['imageUrl'];
+            $name = pathinfo(parse_url($image)['path'], PATHINFO_FILENAME);
+            $ext = pathinfo(parse_url($image)['path'], PATHINFO_EXTENSION);
+            $image_name = $name . '.' . $ext;
+            $image_path_name = $path . "/" . $image_name;
+            try {
+                file_put_contents($image_path_name, fopen($image, 'r'));
+            } catch (Exception $e) {
+                mkdir($path, 0777, true);
+                file_put_contents($image_path_name, fopen($image, 'r'));
+            }
+            $zip->addFile($image_path_name, $image_name);
+        }
+        $zip->close();
+        return response()->download($zipPath);
     }
     public function cities()
     {

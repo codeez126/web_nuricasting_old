@@ -332,6 +332,9 @@
                                     <span style="color: #da6363;font-size: 25px;"><a
                                             href="/public/user_event_requests_pdf?event={{ $event->data()['event_id'] }}">
                                             <i class="fa fa-file-pdf-o"></i></a></span>
+                                    <span style="color: #da6363;font-size: 25px; margin-left:25px;"><a
+                                            href="/public/user_event_requests_images?event={{ $event->data()['event_id'] }}">
+                                            <i class="fa fa-file-image-o"></i></a></span>
                                 </div>
                             </div>
                         </div>

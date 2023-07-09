@@ -1,34 +1,45 @@
 @extends('layouts.layout')
 @section('content')
     <div id="casting">
-        <div class="row mt-30">
-            @foreach ($events as $event)
-                <div class="col-lg-7 col-10  mx-auto mb-5">
-                    <div class="card p-4">
-                        <div class="card-body">
-                            <div class="row " style="width: 100%;margin: 0px;">
-                                <div class="col-lg-12 text-center">
-                                    <h2><b>{{ $event['name'] }}</b> </h2>
-                                </div>
-                                <div class="col-lg-12 text-center">
-                                    <?php date_default_timezone_set('Europe/Rome'); ?>
-                                    <h3 style="color: #da6363; ">
-                                        <b>{{ date('d.m.Y', strtotime('+1 hours', $event['date'])) }} </b>
-                                    </h3>
-                                </div>
-                                <div class="col-lg-6 text-end mobileUserBtn cursor-pointer">
-                                    <a class="nav-link" href="{{ route('users-event', $event['event_id']) }}">בקשות
-                                        משתמשים<i class="fa fa-user" style="margin-left: 10px;" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="col-lg-6 text-start mobileUserBtn cursor-pointer">
-                                    <a class="nav-link" href="{{ route('edit-event', $event['event_id']) }}">עריכה<i
-                                            class="fa fa-edit" style="margin-left: 10px;" aria-hidden="true"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
+        <div class="row text-center" style="width: 100%;margin: 0px;">
+            <div class="col-lg-6 col-10  mx-auto">
+                <select id="castingFilter" style="padding: 6px 0px !important;" onchange="filter_casting()" name="status" class="price">
+                    <option value="" disabled selected>Select Status</option>
+                    <option value="active">פעיל </option>
+                    <option value="complete">הסתיים</option>
+                    <option value="hold">הקפאה</option>
+                </select>
+            </div>
+        </div>
+        <div class="row mt-30" id="casting-list">
+            @include('casting.events')
         </div>
     </div>
+    <script>
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'x-csrf-token': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        });
+
+        function filter_casting(id, event_id) {
+            $('.bg-text').show();
+            var e = document.getElementById("castingFilter");
+            var value = e.value;
+            var text = e.options[e.selectedIndex].text;
+            $.ajax({
+                url: "{{ route('castingFilter') }}",
+                data: {
+                    status: value
+                },
+                type: 'get'
+            }).done(function(data) {
+                $('.bg-text').hide();
+                document.getElementById("casting-list").innerHTML = ""
+                document.getElementById("casting-list").innerHTML = data.data;
+            });
+        }
+    </script>
 @endsection

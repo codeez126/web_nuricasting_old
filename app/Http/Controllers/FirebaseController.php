@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Traits\GetFireBaseModelTrait;
 use DateTime;
-use Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 
 class FirebaseController extends Controller
 {

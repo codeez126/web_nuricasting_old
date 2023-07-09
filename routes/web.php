@@ -25,6 +25,7 @@ Route::middleware(['user', 'fireauth'])->group(function () {
     // Route::get('/home/customer', [HomeController::class, 'customer'])->middleware('user','fireauth');
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/casting', [HomeController::class, 'casting'])->name('casting');
+    Route::get('/casting/filter', [HomeController::class, 'castingFilter'])->name('castingFilter');
     Route::get('/add/casting', [HomeController::class, 'addCasting'])->name('add.casting');
     Route::get('/availability', [HomeController::class, 'userAvailables'])->name('user.available');
     Route::get('/coupons', [HomeController::class, 'coupons'])->name('coupons');
@@ -64,6 +65,7 @@ Route::middleware(['user', 'fireauth'])->group(function () {
     Route::get('public/payment_user_pdf/', [HomeController::class, 'payment_users_pdf']);
     Route::get('public/paid_user_pdf/', [HomeController::class, 'paid_users_pdf']);
     Route::get('public/user_event_requests_pdf/', [HomeController::class, 'user_event_request_pdf']);
+    Route::get('public/user_event_requests_images/', [HomeController::class, 'user_event_request_images']);
     Route::post('public/get_user_available/', [HomeController::class, 'get_users_available']);
     // Route::get('/public/confirm-driver/{id}', [HomeController::class, 'ConfirmDriver'])->name('confirm-driver')->middleware('user','fireauth');
     // Route::get('/public/confirm-ride/{id}', [HomeController::class, 'ConfirmRide'])->name('confirm-ride')->middleware('user','fireauth');
