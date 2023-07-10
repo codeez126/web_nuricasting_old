@@ -150,7 +150,7 @@ class HomeController extends FirebaseController
                 $date = new DateTime($dob);
                 $now = new DateTime();
                 $interval = $now->diff($date);
-                if ($userFromEvent['isPaid'] == FALSE) {
+                if (!isset($userFromEvent['isPaid']) || $userFromEvent['isPaid'] == FALSE) {
                     $payment_users[$key]['name'] = $userFromEvent['name'];
                     $payment_users[$key]['years'] = $interval->y;
                     $payment_users[$key]['event_name'] = $event_name;
@@ -167,7 +167,7 @@ class HomeController extends FirebaseController
                     $payment_users[$key]['user_id'] = $userFromEvent['id'];
                     $payment_users[$key]['event_id'] = $event_id;
                     $payment_users[$key]['paymentType'] = (isset($payment_type[1])) ? $payment_type[1] : '';
-                    $payment_users[$key]['price'] = $userFromEvent['price'];
+                    $payment_users[$key]['price'] = isset($userFromEvent['price'])?$userFromEvent['price']:0;
                     $payment_users[$key]['phone'] = $userFromEvent['phone'];
                 } elseif ($userFromEvent['isPaid'] == TRUE) {
                     $paid_users[$key]['name'] = $userFromEvent['name'];
