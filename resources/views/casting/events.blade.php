@@ -21,7 +21,7 @@
                             <a class="nav-link" href="{{ route('edit-event', $event['event_id']) }}">עריכה<i
                                     class="fa fa-edit" style="margin-left: 10px;" aria-hidden="true"></i></a>
                         </div>
-                        <div class="col-lg-4 text-center mobileUserBtn" style="align-self: center;">
+                        <div class="col-lg-4 text-center mobileUserBtn" style="align-self: center;font-weight:700;">
                             {{ $event['status'] }}
                         </div>
                     </div>

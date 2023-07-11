@@ -3,8 +3,8 @@
     <div id="casting">
         <div class="row text-center" style="width: 100%;margin: 0px;">
             <div class="col-lg-6 col-10  mx-auto">
-                <select id="castingFilter" style="padding: 6px 0px !important;" onchange="filter_casting()" name="status" class="price">
-                    <option value="" disabled selected>Select Status</option>
+                <select dir="rtl" id="castingFilter" style="padding: 6px 0px !important;" onchange="filter_casting()" name="status" class="price">
+                    <option value="" disabled selected>בחר סטטוס</option>
                     <option value="active">פעיל </option>
                     <option value="complete">הסתיים</option>
                     <option value="hold">הקפאה</option>

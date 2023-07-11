@@ -167,7 +167,7 @@ class HomeController extends FirebaseController
                     $payment_users[$key]['user_id'] = $userFromEvent['id'];
                     $payment_users[$key]['event_id'] = $event_id;
                     $payment_users[$key]['paymentType'] = (isset($payment_type[1])) ? $payment_type[1] : '';
-                    $payment_users[$key]['price'] = isset($userFromEvent['price'])?$userFromEvent['price']:0;
+                    $payment_users[$key]['price'] = isset($userFromEvent['price']) ? $userFromEvent['price'] : 0;
                     $payment_users[$key]['phone'] = $userFromEvent['phone'];
                 } elseif ($userFromEvent['isPaid'] == TRUE) {
                     $paid_users[$key]['name'] = $userFromEvent['name'];
@@ -846,7 +846,7 @@ class HomeController extends FirebaseController
             $fcm = $user['token'];
             $title = "Nuri Casting";
             $body = " לצערינו- לא התקבלת ליום הצילום הנ״ל, נשמח שתגיש מועמדויות נוספות בהמשך! ";
-            $this->sendNotification($fcm, $title, $body);
+            $this->sendNotification($fcm, $title, $body, $event_id);
         }
         $msg =  'User Rejected Successfully';
         return response()->json(array('msg' => $msg), 200);
@@ -870,12 +870,12 @@ class HomeController extends FirebaseController
             $fcm     = $user->data()['token'];
             $title   = "Nuri Casting";
             $body    = "בקשתך להשתתפות ביום הצילום אושרה";
-            $this->sendNotification($fcm, $title, $body);
+            $this->sendNotification($fcm, $title, $body, $event_id);
         }
         $msg =  'User Approved Successfully';
         return response()->json(array('msg' => $msg), 200);
     }
-    public function sendNotification($fcm, $title, $body)
+    public function sendNotification($fcm, $title, $body, $event_id = null)
     {
 
         $SERVER_API_KEY = config('firebase.legacy_fcm_secondary_server_key');
@@ -887,9 +887,16 @@ class HomeController extends FirebaseController
                 "title" => $title,
                 "body" => $body,
                 "sound" => 'default',
-            ]
+            ],
         ];
+        if($event_id){
+            $data["notification"]["click_action"] = "Details";
+            $data["data"] = [
+                "event_id" => $event_id
+            ];
+        }
         $dataString = json_encode($data);
+        // dd($dataString);
         $headers = [
             'Authorization: key=' . $SERVER_API_KEY,
             'Content-Type: application/json',
