@@ -79,7 +79,17 @@ class HomeController extends FirebaseController
             $tempParams['condition'] = '=';
             $conditionParams[] = $tempParams;
             $events = self::Model('events', true, $conditionParams);
-            // dd($events);
+            $event_array = [];
+            foreach ($events as $key => $event) {
+                $date = date('d.m.Y', strtotime('+1 hours', $event['date']));
+                $date1 = new DateTime($date);
+                $date2 = new DateTime();
+                $interval = $date1->diff($date2);
+                if ($interval->y < 1 && $interval->m < 1) {
+                    array_push($event_array, $event);
+                }
+            }
+            $events = $event_array;
             $data = view('casting.events', compact('events'))->render();
             $response['success'] = true;
             $response['message'] = 'Filter applied successfully!';
@@ -889,7 +899,7 @@ class HomeController extends FirebaseController
                 "sound" => 'default',
             ],
         ];
-        if($event_id){
+        if ($event_id) {
             $data["notification"]["click_action"] = "Details";
             $data["data"] = [
                 "event_id" => $event_id
@@ -1237,17 +1247,19 @@ class HomeController extends FirebaseController
             die("An error occurred creating your ZIP file.");
         }
         foreach ($events as $event) {
-            $image = $event->data()['imageUrl'];
-            $name = pathinfo(parse_url($image)['path'], PATHINFO_FILENAME);
-            $ext = pathinfo(parse_url($image)['path'], PATHINFO_EXTENSION);
-            $image_name = $name . '.' . $ext;
-            $image_path_name = $path . "/" . $image_name;
-            try {
-                file_put_contents($image_path_name, fopen($image, 'r'));
-            } catch (Exception $e) {
-                dd($e->getMessage());
+            if ($event->data()['status'] == "accepted") {
+                $image = $event->data()['imageUrl'];
+                $name = pathinfo(parse_url($image)['path'], PATHINFO_FILENAME);
+                $ext = pathinfo(parse_url($image)['path'], PATHINFO_EXTENSION);
+                $image_name = $name . '.' . $ext;
+                $image_path_name = $path . "/" . $image_name;
+                try {
+                    file_put_contents($image_path_name, fopen($image, 'r'));
+                } catch (Exception $e) {
+                    dd($e->getMessage());
+                }
+                $zip->addFile($image_path_name, $image_name);
             }
-            $zip->addFile($image_path_name, $image_name);
         }
         $zip->close();
         return response()->download($zipPath);

@@ -3,7 +3,7 @@
         margin-left: auto;
     }
 
-    .cursor-pointer{
+    .cursor-pointer {
         cursor: pointer;
     }
 
@@ -13,6 +13,10 @@
         height: 24px;
         padding: 20px;
         border-radius: 14px;
+    }
+
+    .modal-backdrop.fade.in {
+        background: rgb(232, 232, 232);
     }
 
     .save {
