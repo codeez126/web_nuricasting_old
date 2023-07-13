@@ -1247,7 +1247,7 @@ class HomeController extends FirebaseController
             die("An error occurred creating your ZIP file.");
         }
         foreach ($events as $event) {
-            if ($event->data()['status'] == "accepted") {
+            if ($event->data()['users_status'] == "approved") {
                 $image = $event->data()['imageUrl'];
                 $name = pathinfo(parse_url($image)['path'], PATHINFO_FILENAME);
                 $ext = pathinfo(parse_url($image)['path'], PATHINFO_EXTENSION);
