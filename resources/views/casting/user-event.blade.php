@@ -332,9 +332,13 @@
                                     <span style="color: #da6363;font-size: 25px;"><a
                                             href="/public/user_event_requests_pdf?event={{ $event->data()['event_id'] }}">
                                             <i class="fa fa-file-pdf-o"></i></a></span>
-                                    <span style="color: #da6363;font-size: 25px; margin-left:25px;"><a
-                                            href="/public/user_event_requests_images?event={{ $event->data()['event_id'] }}">
-                                            <i class="fa fa-file-image-o"></i></a></span>
+                                    @if ($approved > 0)
+                                        <span style="color: #da6363;font-size: 25px; margin-left:25px;"><a
+                                                href="/public/user_event_requests_images?event={{ $event->data()['event_id'] }}">
+                                                <i class="fa fa-file-image-o"></i></a></span>
+                                    @else
+                                        <span style="color: #da6363;font-size: 16px; margin-left:25px;">No Approved User</span>
+                                    @endif
                                 </div>
                             </div>
                         </div>

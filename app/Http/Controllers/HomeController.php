@@ -838,7 +838,13 @@ class HomeController extends FirebaseController
     {
         $event = app('firebase.firestore')->database()->collection('events')->document($event_id)->snapshot();
         $users  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->documents();
-        return view('casting.user-event', compact('event', 'users'));
+        $approved = 0;
+        foreach ($users as $user) {
+            if ($user->data()['event_status'] == "approved") {
+                $approved = $approved + 1;
+            }
+        }
+        return view('casting.user-event', compact('event', 'users', 'approved'));
     }
     public function reject_user_for_event(Request $request)
     {
@@ -1247,7 +1253,7 @@ class HomeController extends FirebaseController
             die("An error occurred creating your ZIP file.");
         }
         foreach ($events as $event) {
-            if ($event->data()['users_status'] == "approved") {
+            if ($event->data()['event_status'] == "approved") {
                 $image = $event->data()['imageUrl'];
                 $name = pathinfo(parse_url($image)['path'], PATHINFO_FILENAME);
                 $ext = pathinfo(parse_url($image)['path'], PATHINFO_EXTENSION);
