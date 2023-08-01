@@ -467,6 +467,23 @@ class HomeController extends FirebaseController
     {
         $users_list_notify = $request->users;
         $groups_list_notify = $request->groups;
+        $userids_to_notify = [];
+        
+        $date =  strtotime($request->date);
+        $eventRef = app('firebase.firestore')->database()->collection('events')->newDocument();
+        $eventRef->set([
+            'additional_info' => $request->additional_info,
+            'name'            => $request->event_name,
+            'date'            => $date,
+            'free_text'       => $request->free_text,
+            'pickup_info'     => $request->pickup_info,
+            'fuel_info'       => $request->fuel_info,
+            'price'           => $request->price,
+            'event_id'        => $eventRef->id(),
+            'status'          => 'active',
+            'completion_time' => 0,
+        ]);
+        $event_id = $eventRef->id();
         if (is_null($groups_list_notify) && is_null($users_list_notify)) {
             $to_height = $request->to_height;
             $height   = $request->height;
@@ -503,11 +520,12 @@ class HomeController extends FirebaseController
                     echo  'only Height condition satisfied';
                     foreach ($users as $key => $user) {
                         if ($user['height'] <= $to_height && $user['height'] >= $height) {
+                            array_push($userids_to_notify, $user['id']);
                             $fcm = $user['token'];
                             $title = "Nuri Casting";
                             //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                             $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                            $this->sendNotification($fcm, $title, $body);
+                            $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
                 } elseif ($heightSet === TRUE &&  $gender != 'Gender' && $is_city == 'empty' && $ageSet === FALSE) {
@@ -515,11 +533,12 @@ class HomeController extends FirebaseController
                     //if($user['gender'] == $gender && $user['city'] == $city && $user['height'] <= $to_height && $user['height'] >= $height ){
                     foreach ($users as $key => $user) {
                         if ($user['height'] <= $to_height && $user['height'] >= $height && $user['gender'] == $gender) {
+                            array_push($userids_to_notify, $user['id']);
                             $fcm = $user['token'];
                             $title = "Nuri Casting";
                             // $body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                             $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                            $this->sendNotification($fcm, $title, $body);
+                            $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
                 } elseif ($heightSet === TRUE &&  $gender != 'Gender' && $is_city != 'empty' && $ageSet === FALSE) {
@@ -528,11 +547,12 @@ class HomeController extends FirebaseController
                         $city_key = array_search($user['city'], $city);
                         if ($city_key !== false) {
                             if ($user['height'] <= $to_height && $user['height'] >= $height && $user['gender'] == $gender) {
+                                array_push($userids_to_notify, $user['id']);
                                 $fcm = $user['token'];
                                 $title = "Nuri Casting";
                                 //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                                 $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                                $this->sendNotification($fcm, $title, $body);
+                                $this->sendNotification($fcm, $title, $body, $event_id);
                             }
                         }
                     }
@@ -543,11 +563,12 @@ class HomeController extends FirebaseController
                         $city_key = array_search($user['city'], $city);
                         if ($city_key !== false) {
                             if ($user['height'] <= $to_height && $user['height'] >= $height && $user['gender'] == $gender &&  $year <= $to_age  && $year >= $from_age) {
+                                array_push($userids_to_notify, $user['id']);
                                 $fcm = $user['token'];
                                 $title = "Nuri Casting";
                                 //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                                 $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                                $this->sendNotification($fcm, $title, $body);
+                                $this->sendNotification($fcm, $title, $body, $event_id);
                             }
                         }
                     }
@@ -557,11 +578,12 @@ class HomeController extends FirebaseController
                         $city_key = array_search($user['city'], $city);
                         if ($city_key !== false) {
                             if ($user['height'] <= $to_height && $user['height'] >= $height) {
+                                array_push($userids_to_notify, $user['id']);
                                 $fcm = $user['token'];
                                 $title = "Nuri Casting";
                                 //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                                 $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                                $this->sendNotification($fcm, $title, $body);
+                                $this->sendNotification($fcm, $title, $body, $event_id);
                             }
                         }
                     }
@@ -570,22 +592,24 @@ class HomeController extends FirebaseController
                     foreach ($users as $key => $user) {
                         $year = $this->getYearsDiffByDate($user['birth']);
                         if ($user['height'] <= $to_height && $user['height'] >= $height && $year <= $to_age  &&  $year >= $from_age) {
+                            array_push($userids_to_notify, $user['id']);
                             $fcm = $user['token'];
                             $title = "Nuri Casting";
                             //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                             $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                            $this->sendNotification($fcm, $title, $body);
+                            $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
                 } elseif ($heightSet === FALSE &&  $gender != 'Gender' && $is_city == 'empty' && $ageSet === FALSE) {
                     echo 'only Gender condition satisfied';
                     foreach ($users as $key => $user) {
                         if ($user['gender'] == $gender) {
+                            array_push($userids_to_notify, $user['id']);
                             $fcm = $user['token'];
                             $title = "Nuri Casting";
                             // $body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                             $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                            $this->sendNotification($fcm, $title, $body);
+                            $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
                 } elseif ($heightSet === FALSE &&  $gender != 'Gender' && $is_city != 'empty' && $ageSet === FALSE) {
@@ -594,11 +618,12 @@ class HomeController extends FirebaseController
                         $city_key = array_search($user['city'], $city);
                         if ($city_key !== false) {
                             if ($user['gender'] == $gender) {
+                                array_push($userids_to_notify, $user['id']);
                                 $fcm = $user['token'];
                                 $title = "Nuri Casting";
                                 //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                                 $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                                $this->sendNotification($fcm, $title, $body);
+                                $this->sendNotification($fcm, $title, $body, $event_id);
                             }
                         }
                     }
@@ -609,11 +634,12 @@ class HomeController extends FirebaseController
                         $city_key = array_search($user['city'], $city);
                         if ($city_key !== false) {
                             if ($user['gender'] == $gender  &&  $year <= $to_age  &&  $year >= $from_age) {
+                                array_push($userids_to_notify, $user['id']);
                                 $fcm = $user['token'];
                                 $title = "Nuri Casting";
                                 //  $body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                                 $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                                $this->sendNotification($fcm, $title, $body);
+                                $this->sendNotification($fcm, $title, $body, $event_id);
                             }
                         }
                     }
@@ -622,11 +648,12 @@ class HomeController extends FirebaseController
                     foreach ($users as $key => $user) {
                         $year = $this->getYearsDiffByDate($user['birth']);
                         if ($user['height'] <= $to_height && $user['height'] >= $height && $year <= $to_age  &&  $year >= $from_age && $user['gender'] == $gender) {
+                            array_push($userids_to_notify, $user['id']);
                             $fcm = $user['token'];
                             $title = "Nuri Casting";
                             //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                             $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                            $this->sendNotification($fcm, $title, $body);
+                            $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
                 } elseif ($heightSet === FALSE &&  $gender == 'Gender' && $is_city != 'empty' && $ageSet === FALSE) {
@@ -635,12 +662,12 @@ class HomeController extends FirebaseController
                     foreach ($users as $key => $user) {
                         $city_key = array_search($user['city'], $city);
                         if ($city_key !== false) {
-
+                            array_push($userids_to_notify, $user['id']);
                             $fcm = $user['token'];
                             $title = "Nuri Casting";
                             //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                             $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                            $this->sendNotification($fcm, $title, $body);
+                            $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
                 } elseif ($heightSet === FALSE &&  $gender == 'Gender' && $is_city != 'empty' && $ageSet === TRUE) {
@@ -650,11 +677,12 @@ class HomeController extends FirebaseController
                         $city_key = array_search($user['city'], $city);
                         if ($city_key !== false) {
                             if ($year <= $to_age  &&   $year >= $from_age) {
+                                array_push($userids_to_notify, $user['id']);
                                 $fcm = $user['token'];
                                 $title = "Nuri Casting";
                                 // $body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                                 $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                                $this->sendNotification($fcm, $title, $body);
+                                $this->sendNotification($fcm, $title, $body, $event_id);
                             }
                         }
                     }
@@ -665,26 +693,29 @@ class HomeController extends FirebaseController
                         $year = $this->getYearsDiffByDate($user['birth']);
 
                         if ($year <= $to_age  &&  $year >= $from_age) {
+                            array_push($userids_to_notify, $user['id']);
                             $fcm = $user['token'];
                             $title = "Nuri Casting";
                             // $body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                             $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                            $this->sendNotification($fcm, $title, $body);
+                            $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
                 }
             } else {
                 $users = app('firebase.firestore')->database()->collection('users')->documents();
                 foreach ($users as $key => $user) {
+                    array_push($userids_to_notify, $user['id']);
                     $fcm = $user['token'];
                     $title = "Nuri Casting";
                     //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                     $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                    $this->sendNotification($fcm, $title, $body);
+                    $this->sendNotification($fcm, $title, $body, $event_id);
                 }
             }
         } else {
             if (!is_null($groups_list_notify)) {
+                echo "group case";
                 $conditionParams = [];
                 $tempParams['column'] = 'id';
                 $tempParams['value'] = $groups_list_notify;
@@ -699,41 +730,33 @@ class HomeController extends FirebaseController
                     $conditionParams[] = $tempParams;
                     $users = self::Model('users', true, $conditionParams);
                     foreach ($users as $user) {
+                        array_push($userids_to_notify, $user['id']);
                         $fcm = $user['token'];
                         $title = "Nuri Casting";
                         //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                         $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                        $this->sendNotification($fcm, $title, $body);
+                        $this->sendNotification($fcm, $title, $body, $event_id);
                     }
                 }
             }
             if (!is_null($users_list_notify)) {
+                echo "user case";
                 foreach ($users_list_notify as $userToken) {
-                    $fcm = $userToken;
+                    $user = explode('~~', $userToken);
+                    array_push($userids_to_notify, $user[0]);
+                    $fcm = $user[1];
                     $title = "Nuri Casting";
                     //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
                     $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-                    $this->sendNotification($fcm, $title, $body);
+                    $this->sendNotification($fcm, $title, $body, $event_id);
                 }
             }
         }
+        $update_array = [
+            ['path' => 'user_ids_for_notifications', 'value' => $userids_to_notify],
+        ];
+        $events = app('firebase.firestore')->database()->collection('events')->document($event_id)->update($update_array);
 
-        //$users = app('firebase.firestore')->database()->collection('users')->where('birth', '<=', $from_age)->where('birth', '>=', $to_age)->where('height', '<=', $height)->where('height', '>=', $to_height)->where('gender', '=', $gender)->where('city', '=', $city)->documents();
-
-        $date =  strtotime($request->date);
-        $eventRef = app('firebase.firestore')->database()->collection('events')->newDocument();
-        $eventRef->set([
-            'additional_info' => $request->additional_info,
-            'name'            => $request->event_name,
-            'date'            => $date,
-            'free_text'       => $request->free_text,
-            'pickup_info'     => $request->pickup_info,
-            'fuel_info'       => $request->fuel_info,
-            'price'           => $request->price,
-            'event_id'        => $eventRef->id(),
-            'status'          => 'active',
-            'completion_time' => 0,
-        ]);
         Session::flash('message', 'Information Uploaded');
         return back()->withInput();
     }
@@ -1255,7 +1278,8 @@ class HomeController extends FirebaseController
         foreach ($events as $event) {
             if ($event->data()['event_status'] == "approved") {
                 $image = $event->data()['imageUrl'];
-                $name = pathinfo(parse_url($image)['path'], PATHINFO_FILENAME);
+                // $name = pathinfo(parse_url($image)['path'], PATHINFO_FILENAME);
+                $name = $event->data()['name'];
                 $ext = pathinfo(parse_url($image)['path'], PATHINFO_EXTENSION);
                 $image_name = $name . '.' . $ext;
                 $image_path_name = $path . "/" . $image_name;

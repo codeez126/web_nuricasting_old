@@ -105,7 +105,7 @@
                     <div class="modal-body">
                         <select class="form-control" name="users[]" multiple id="cities">
                             @foreach ($accepted_user as $user)
-                                <option value="{{ $user['token'] }}">
+                                <option value="{{ $user['id']."~~".$user['token'] }}">
                                     {{ $user['name'] }}</option>
                             @endforeach
                         </select>

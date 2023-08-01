@@ -16,7 +16,11 @@
     }
 
     .modal-backdrop.fade.in {
-        background: rgb(232, 232, 232);
+        background: transparent;
+    }
+
+    .modal-backdrop {
+        opacity: 0 !important;
     }
 
     .save {

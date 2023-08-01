@@ -22,7 +22,7 @@
                                     class="fa fa-edit" style="margin-left: 10px;" aria-hidden="true"></i></a>
                         </div>
                         <div class="col-lg-4 text-center mobileUserBtn" style="align-self: center;font-weight:700;">
-                            {{ $event['status'] == 'active' ? 'פעיל' : ($event['status'] == 'complete' ? 'הקפאה' : 'הקפאה') }}
+                            {{ $event['status'] == 'active' ? 'פעיל' : ($event['status'] == 'complete' ? 'הסתיים' : 'מוקפא') }}
                         </div>
                     </div>
                 </div>

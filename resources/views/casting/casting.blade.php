@@ -7,7 +7,7 @@
                     <option value="" disabled selected>בחר סטטוס</option>
                     <option value="active">פעיל </option>
                     <option value="complete">הסתיים</option>
-                    <option value="hold">הקפאה</option>
+                    <option value="hold">מוקפא</option>
                 </select>
             </div>
         </div>
