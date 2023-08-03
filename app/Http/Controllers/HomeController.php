@@ -53,7 +53,6 @@ class HomeController extends FirebaseController
             $events = app('firebase.firestore')->database()->collection('events')->documents();
             $event_array = [];
             foreach ($events as $key => $event) {
-                // dd(strtotime(date('d.m.Y',strtotime('2023-06-07'))),date('d.m.Y',strtotime('2023-06-07')));
                 $date = date('d.m.Y', strtotime('+1 hours', $event['date']));
                 $date1 = new DateTime($date);
                 $date2 = new DateTime();
@@ -463,12 +462,33 @@ class HomeController extends FirebaseController
 
         return response()->json(array('msg' => $html), 200);
     }
+    public function sendNotificationForEvent(Request $request)
+    {
+        $event_id = $request->event;
+        $eventRef = app('firebase.firestore')->database()->collection('events')->document($event_id)->snapshot();
+        $users = $eventRef->data()['user_ids_for_notifications'];
+        $conditionParams = [];
+        $tempParams['column'] = 'id';
+        $tempParams['value'] = $users;
+        $tempParams['condition'] = 'in';
+        $conditionParams[] = $tempParams;
+        $users = self::Model('users', true, $conditionParams);
+        foreach ($users as $user) {
+            $fcm = $user['token'];
+            $title = "Nuri Casting";
+            //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
+            $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
+            $this->sendNotification($fcm, $title, $body, $event_id);
+        }
+        $msg =  'Notification sent successfully';
+        return response()->json(array('msg' => $msg), 200);
+    }
     public function create_events(Request $request)
     {
         $users_list_notify = $request->users;
         $groups_list_notify = $request->groups;
         $userids_to_notify = [];
-        
+
         $date =  strtotime($request->date);
         $eventRef = app('firebase.firestore')->database()->collection('events')->newDocument();
         $eventRef->set([
@@ -498,8 +518,8 @@ class HomeController extends FirebaseController
 
             $to_age   = $request->to_age;
             $age      = $request->age;
-
-            if (!empty($to_height) || !empty($height) ||  $gender != 'Gender' || $is_city != 'empty' || !empty($to_age) || !empty($age)) {
+            // dd($to_height, $height, $gender, $city, $is_city, $to_age, $age);
+            if (!empty($to_height) || !empty($height) ||  !empty($gender) || $is_city != 'empty' || !empty($to_age) || !empty($age)) {
 
                 $users = app('firebase.firestore')->database()->collection('users')->documents();
                 $from_age = $age;
@@ -516,7 +536,7 @@ class HomeController extends FirebaseController
                     $ageSet = FALSE;
                 }
 
-                if ($heightSet === TRUE &&  $gender == 'Gender' && $is_city == 'empty' && $ageSet === FALSE) {
+                if ($heightSet === TRUE &&  empty($gender) && $is_city == 'empty' && $ageSet === FALSE) {
                     echo  'only Height condition satisfied';
                     foreach ($users as $key => $user) {
                         if ($user['height'] <= $to_height && $user['height'] >= $height) {
@@ -528,7 +548,7 @@ class HomeController extends FirebaseController
                             $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
-                } elseif ($heightSet === TRUE &&  $gender != 'Gender' && $is_city == 'empty' && $ageSet === FALSE) {
+                } elseif ($heightSet === TRUE &&  !empty($gender) && $is_city == 'empty' && $ageSet === FALSE) {
                     echo  'only Height and gender condition satisfied';
                     //if($user['gender'] == $gender && $user['city'] == $city && $user['height'] <= $to_height && $user['height'] >= $height ){
                     foreach ($users as $key => $user) {
@@ -541,7 +561,7 @@ class HomeController extends FirebaseController
                             $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
-                } elseif ($heightSet === TRUE &&  $gender != 'Gender' && $is_city != 'empty' && $ageSet === FALSE) {
+                } elseif ($heightSet === TRUE &&  !empty($gender) && $is_city != 'empty' && $ageSet === FALSE) {
                     echo "only Height and gender  and city condition satisfied";
                     foreach ($users as $key => $user) {
                         $city_key = array_search($user['city'], $city);
@@ -556,7 +576,7 @@ class HomeController extends FirebaseController
                             }
                         }
                     }
-                } elseif ($heightSet === TRUE &&  $gender != 'Gender' && $is_city != 'empty' && $ageSet === TRUE) {
+                } elseif ($heightSet === TRUE &&  !empty($gender) && $is_city != 'empty' && $ageSet === TRUE) {
                     echo  'all condition satisfied';
                     foreach ($users as $key => $user) {
                         $year = $this->getYearsDiffByDate($user['birth']);
@@ -572,7 +592,7 @@ class HomeController extends FirebaseController
                             }
                         }
                     }
-                } elseif ($heightSet === TRUE &&  $gender == 'Gender' && $is_city != 'empty' && $ageSet === FALSE) {
+                } elseif ($heightSet === TRUE &&  empty($gender) && $is_city != 'empty' && $ageSet === FALSE) {
                     echo 'only Height and city condition satisfied';
                     foreach ($users as $key => $user) {
                         $city_key = array_search($user['city'], $city);
@@ -587,7 +607,7 @@ class HomeController extends FirebaseController
                             }
                         }
                     }
-                } elseif ($heightSet === TRUE &&  $gender == 'Gender' && $is_city == 'empty' && $ageSet === TRUE) {
+                } elseif ($heightSet === TRUE &&  empty($gender) && $is_city == 'empty' && $ageSet === TRUE) {
                     echo 'only Height and age condition satisfied';
                     foreach ($users as $key => $user) {
                         $year = $this->getYearsDiffByDate($user['birth']);
@@ -600,7 +620,7 @@ class HomeController extends FirebaseController
                             $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
-                } elseif ($heightSet === FALSE &&  $gender != 'Gender' && $is_city == 'empty' && $ageSet === FALSE) {
+                } elseif ($heightSet === FALSE &&  !empty($gender) && $is_city == 'empty' && $ageSet === FALSE) {
                     echo 'only Gender condition satisfied';
                     foreach ($users as $key => $user) {
                         if ($user['gender'] == $gender) {
@@ -612,7 +632,7 @@ class HomeController extends FirebaseController
                             $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
-                } elseif ($heightSet === FALSE &&  $gender != 'Gender' && $is_city != 'empty' && $ageSet === FALSE) {
+                } elseif ($heightSet === FALSE &&  !empty($gender) && $is_city != 'empty' && $ageSet === FALSE) {
                     echo 'only Gender and city condition satisfied';
                     foreach ($users as $key => $user) {
                         $city_key = array_search($user['city'], $city);
@@ -627,7 +647,7 @@ class HomeController extends FirebaseController
                             }
                         }
                     }
-                } elseif ($heightSet === FALSE &&  $gender != 'Gender' && $is_city != 'empty' && $ageSet === TRUE) {
+                } elseif ($heightSet === FALSE &&  !empty($gender) && $is_city != 'empty' && $ageSet === TRUE) {
                     echo  'only Gender and city and age condition satisfied';
                     foreach ($users as $key => $user) {
                         $year = $this->getYearsDiffByDate($user['birth']);
@@ -643,7 +663,7 @@ class HomeController extends FirebaseController
                             }
                         }
                     }
-                } elseif ($heightSet === TRUE &&  $gender != 'Gender' && $is_city == 'empty' && $ageSet === TRUE) {
+                } elseif ($heightSet === TRUE &&  !empty($gender) && $is_city == 'empty' && $ageSet === TRUE) {
                     echo 'only Height and age and gender condition satisfied';
                     foreach ($users as $key => $user) {
                         $year = $this->getYearsDiffByDate($user['birth']);
@@ -656,8 +676,7 @@ class HomeController extends FirebaseController
                             $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
-                } elseif ($heightSet === FALSE &&  $gender == 'Gender' && $is_city != 'empty' && $ageSet === FALSE) {
-
+                } elseif ($heightSet === FALSE &&  empty($gender) && $is_city != 'empty' && $ageSet === FALSE) {
                     echo  'only city';
                     foreach ($users as $key => $user) {
                         $city_key = array_search($user['city'], $city);
@@ -670,7 +689,7 @@ class HomeController extends FirebaseController
                             $this->sendNotification($fcm, $title, $body, $event_id);
                         }
                     }
-                } elseif ($heightSet === FALSE &&  $gender == 'Gender' && $is_city != 'empty' && $ageSet === TRUE) {
+                } elseif ($heightSet === FALSE &&  empty($gender) && $is_city != 'empty' && $ageSet === TRUE) {
                     echo 'only city and age condition satisfied';
                     foreach ($users as $key => $user) {
                         $year = $this->getYearsDiffByDate($user['birth']);
@@ -686,7 +705,7 @@ class HomeController extends FirebaseController
                             }
                         }
                     }
-                } elseif ($heightSet === FALSE &&  $gender == 'Gender' && $is_city == 'empty' && $ageSet === TRUE) {
+                } elseif ($heightSet === FALSE &&  empty($gender) && $is_city == 'empty' && $ageSet === TRUE) {
                     echo 'only age condition satisfied';
 
                     foreach ($users as $key => $user) {
@@ -935,7 +954,6 @@ class HomeController extends FirebaseController
             ];
         }
         $dataString = json_encode($data);
-        // dd($dataString);
         $headers = [
             'Authorization: key=' . $SERVER_API_KEY,
             'Content-Type: application/json',

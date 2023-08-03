@@ -34,17 +34,19 @@ Route::middleware(['user', 'fireauth'])->group(function () {
     Route::post('/create/group', [FirebaseController::class, 'createGroup']);
     Route::post('/groups/users', [FirebaseController::class, 'groupsUsers'])->name('groups.users');
     Route::post('/delete/groups/users', [FirebaseController::class, 'groupsUserDelete'])->name('groups.users.delete');
-    
-    
+
+
     Route::get('/data', [HomeController::class, 'data'])->name('data');
 
     Route::get('/get/users', [FirebaseController::class, 'getUsers']);
     Route::get('/get/groups', [FirebaseController::class, 'getGroups']);
-    
+
     Route::post('/delete/group', [FirebaseController::class, 'deleteGroup']);
     Route::resource('/home/profile', App\Http\Controllers\Auth\ProfileController::class);
 
     Route::post('public/newevent/', [HomeController::class, 'create_events'])->name('newevent');
+    Route::get('public/newevent/notify', [HomeController::class, 'sendNotificationForEvent'])->name('eventnotify');
+
     Route::post('public/newcoupon/', [HomeController::class, 'create_coupon']);
     Route::get('/event/edit/{id?}', [HomeController::class, 'edit_event'])->name('edit-event');
     Route::post('public/update-event/', [HomeController::class, 'update_event'])->name('update-event');

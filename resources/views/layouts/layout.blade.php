@@ -289,6 +289,12 @@ $active_tab = \Request::path();
         });
         $('#cities').multiselect({
             columns: 1,
+            placeholder: 'עיר',
+            selectAll: true,
+            search: true
+        });
+        $('#users').multiselect({
+            columns: 1,
             placeholder: 'בחר משתמש',
             selectAll: true,
             search: true

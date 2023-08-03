@@ -42,16 +42,16 @@
                                 </div>
                                 <div class="col-lg-2">
                                     <select class="form-control" name="gender">
-                                        <option value="Gender">מגדר </option>
-                                        <option value="Male">נקבה</option>
-                                        <option value="Female">זכר</option>
+                                        <option value="Gender" disabled selected>מגדר </option>
+                                        <option value="נקבה">נקבה</option>
+                                        <option value="זכר">זכר</option>
                                     </select>
                                 </div>
                                 <div style="text-align:left !important" class="col-lg-2 dropdown_cities">
-                                    <select class="form-control" id="dropdown" multiple name="city[]">
-                                        <option value="City">עיר</option>
+                                    <select class="form-control" id="cities" multiple name="city[]">
+                                        <option value="City" disabled selected>עיר</option>
                                         @foreach ($cites as $city)
-                                            <option>{{ $city }}</option>
+                                            <option value="{{ $city }}">{{ $city }}</option>
                                         @endforeach
 
                                     </select>
@@ -103,7 +103,7 @@
                             data-dismiss="modal">&times;</button>
                     </div>
                     <div class="modal-body">
-                        <select class="form-control" name="users[]" multiple id="cities">
+                        <select class="form-control" name="users[]" multiple id="users">
                             @foreach ($accepted_user as $user)
                                 <option value="{{ $user['id']."~~".$user['token'] }}">
                                     {{ $user['name'] }}</option>

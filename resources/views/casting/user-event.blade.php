@@ -337,8 +337,14 @@
                                                 href="/public/user_event_requests_images?event={{ $event->data()['event_id'] }}">
                                                 <i class="fa fa-file-image-o"></i></a></span>
                                     @else
-                                        <span style="color: #da6363;font-size: 16px; margin-left:25px;">No Approved User</span>
+                                        <span style="color: #da6363;font-size: 16px; margin-left:25px;">No Approved
+                                            User</span>
                                     @endif
+                                    <span
+                                        style="color: #da6363;font-size: 25px; margin-left:25px;">
+                                        <button style="background: transparent;border: none;" onclick="sendNotify('{{ $event->data()['event_id'] }}')"><i
+                                                class="fa fa-bell"></i></button>
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -507,6 +513,21 @@
                     event_id: event_id
                 },
                 type: 'POST'
+            }).done(function(data) {
+                $('.bg-text').hide();
+                alert(data.msg);
+                window.location.reload();
+            });
+        }
+
+        function sendNotify(event_id) {
+            $('.bg-text').show();
+            $.ajax({
+                url: "{{ route('eventnotify') }}",
+                data: {
+                    event: event_id
+                },
+                type: 'GET'
             }).done(function(data) {
                 $('.bg-text').hide();
                 alert(data.msg);
