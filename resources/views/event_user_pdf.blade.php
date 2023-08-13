@@ -23,19 +23,19 @@
 <body>
 
     <div class="container">
-        <h2 style="text-align:center">Paid Users</h2>
+        <h2 style="text-align:center">{{$event['name']}}</h2>
         <table style="width:100%;border-spacing: 0px;" class="table">
             <thead style="background:#000;color:#fff;">
                 <tr>
-                    <th style="width:15%;text-align:left;padding-left: 10px;background:#000;color:white;">שם מלא</th>
-                    <th style="width:6%;text-align:left;padding-left: 10px;background:#000;color:white;">מידת נעליים
+                    <th style="width:15%;text-align:right;padding-left: 10px;background:#000;color:white;">שם מלא</th>
+                    <th style="width:6%;text-align:right;padding-left: 10px;background:#000;color:white;">מידת נעליים
                     </th>
-                    <th style="width:6%;text-align:left;padding-left: 10px;background:#000;color:white;">מידת מכנסיים
+                    <th style="width:6%;text-align:right;padding-left: 10px;background:#000;color:white;">מידת מכנסיים
                     </th>
-                    <th style="width:5%;text-align:left;padding-left: 10px;background:#000;color:white;">מידת חולצה</th>
-                    <th style="width:10%;text-align:left;padding-left: 10px;background:#000;color:white;">גובה</th>
-                    <th style="width:10%;text-align:left;padding-left: 10px;background:#000;color:white;">מגדר</th>
-                    <th style="width:10%;text-align:left;padding-left: 10px;background:#000;color:white;">תמונה</th>
+                    <th style="width:5%;text-align:right;padding-left: 10px;background:#000;color:white;">מידת חולצה</th>
+                    <th style="width:10%;text-align:right;padding-left: 10px;background:#000;color:white;">גובה</th>
+                    <th style="width:10%;text-align:right;padding-left: 10px;background:#000;color:white;">מגדר</th>
+                    <th style="width:10%;text-align:right;padding-left: 10px;background:#000;color:white;">תמונה</th>
                     {{-- <th style="width:15%;text-align:left;padding-left: 10px;background:#000;color:white;">DOB</th>
         <th style="width:10%;text-align:left;padding-left: 10px;background:#000;color:white;">City</th> --}}
                     {{-- <th style="width:13%;text-align:left;padding-left: 10px;background:#000;color:white;">Title</th>
@@ -50,13 +50,13 @@
                     
                     ?>
                     <tr style="height:30px;">
-                        <td style="padding-left: 10px;text-align:left;">{{ $event['name'] }}</td>
-                        <td style="padding-left: 10px;text-align:left;">{{ $userFromEvent['shose'] }}</td>
-                        <td style="padding-left: 10px;text-align:left;">{{ $userFromEvent['short'] }}</td>
-                        <td style="padding-left: 10px;text-align:left;">{{ $userFromEvent['shirt'] }}</td>
-                        <td style="padding-left: 10px;text-align:left;">{{ $userFromEvent['height'] }}</td>
-                        <td style="padding-left: 10px;text-align:left;">{{ $userFromEvent['gender'] }}</td>
-                        <td style="padding-left: 10px;text-align:left;"><img width="100" src="{{ $userFromEvent['imageUrl'] }}"></td>
+                        <td style="padding-left: 10px;text-align:right;">{{ $userFromEvent['name'] }}</td>
+                        <td style="padding-left: 10px;text-align:right;">{{ $userFromEvent['shose'] }}</td>
+                        <td style="padding-left: 10px;text-align:right;">{{ $userFromEvent['short'] }}</td>
+                        <td style="padding-left: 10px;text-align:right;">{{ $userFromEvent['shirt'] }}</td>
+                        <td style="padding-left: 10px;text-align:right;">{{ $userFromEvent['height'] }}</td>
+                        <td style="padding-left: 10px;text-align:right;">{{ $userFromEvent['gender'] }}</td>
+                        <td style="padding-left: 10px;text-align:right;"><img width="100" src="{{ $userFromEvent['imageUrl'] }}"></td>
                         {{-- <td style="padding-left: 10px;">{{ $dob }}</td>
                         <td style="padding-left: 10px;">{{ $userFromEvent['city'] }}</td>
                         <td style="padding-left: 10px;">{{ $userFromEvent['custom_name'] }}</td>
