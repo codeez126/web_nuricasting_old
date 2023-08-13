@@ -1259,7 +1259,9 @@ class HomeController extends FirebaseController
     {
         $evenet_id = request()->event;
         $data['usersFromEvent'] = app('firebase.firestore')->database()->collection('events/' . $evenet_id . '/users')->documents();
-
+        $data['event'] = app('firebase.firestore')->database()->collection('events')->document($evenet_id)->snapshot()->data();
+        // $usersFromEvent = app('firebase.firestore')->database()->collection('events/' . $evenet_id . '/users')->documents();
+        // return view('event_user_pdf', compact('usersFromEvent'));
         $pdf = PDF::loadView('event_user_pdf', $data);
         return $pdf->download('users_request_by_event.pdf');
     }
