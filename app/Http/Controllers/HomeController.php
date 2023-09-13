@@ -13,6 +13,7 @@ use DateTime;
 use Exception;
 use  PDF;
 use ZipArchive;
+use App\Traits\TranslateTrait;
 
 class HomeController extends FirebaseController
 {
@@ -491,6 +492,12 @@ class HomeController extends FirebaseController
 
         $date =  strtotime($request->date);
         $eventRef = app('firebase.firestore')->database()->collection('events')->newDocument();
+        $lang['fr'] = [
+            "free_text" => TranslateTrait::translate($request->free_text, 'fr'),
+            "fuel_info" => TranslateTrait::translate($request->fuel_info, 'fr'),
+            "additional_info" => TranslateTrait::translate($request->additional_info, 'fr'),
+            "pickup_info" => TranslateTrait::translate($request->pickup_info, 'fr'),
+        ];
         $eventRef->set([
             'additional_info' => $request->additional_info,
             'name'            => $request->event_name,
@@ -502,6 +509,7 @@ class HomeController extends FirebaseController
             'event_id'        => $eventRef->id(),
             'status'          => 'active',
             'completion_time' => 0,
+            'lang' => $lang
         ]);
         $event_id = $eventRef->id();
         if (is_null($groups_list_notify) && is_null($users_list_notify)) {

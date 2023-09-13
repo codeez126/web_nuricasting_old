@@ -1,0 +1,9 @@
+/vendor
+.env
+.env.*
+*.env
+!.env.example
+credentials.txt
+/resources/credentials/firebase_credentials.json
+/storage/app/google-service-account.json
+/remote.zip
