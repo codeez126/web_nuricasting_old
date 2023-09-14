@@ -492,11 +492,29 @@ class HomeController extends FirebaseController
 
         $date =  strtotime($request->date);
         $eventRef = app('firebase.firestore')->database()->collection('events')->newDocument();
-        $lang['fr'] = [
-            "free_text" => TranslateTrait::translate($request->free_text, 'fr'),
-            "fuel_info" => TranslateTrait::translate($request->fuel_info, 'fr'),
-            "additional_info" => TranslateTrait::translate($request->additional_info, 'fr'),
-            "pickup_info" => TranslateTrait::translate($request->pickup_info, 'fr'),
+        $lang['ru'] = [
+            "free_text" => TranslateTrait::translate($request->free_text, 'ru'),
+            "fuel_info" => TranslateTrait::translate($request->fuel_info, 'ru'),
+            "additional_info" => TranslateTrait::translate($request->additional_info, 'ru'),
+            "pickup_info" => TranslateTrait::translate($request->pickup_info, 'ru'),
+        ];
+        $lang['en'] = [
+            "free_text" => TranslateTrait::translate($request->free_text, 'en'),
+            "fuel_info" => TranslateTrait::translate($request->fuel_info, 'en'),
+            "additional_info" => TranslateTrait::translate($request->additional_info, 'en'),
+            "pickup_info" => TranslateTrait::translate($request->pickup_info, 'en'),
+        ];
+        $lang['ar'] = [
+            "free_text" => TranslateTrait::translate($request->free_text, 'ar'),
+            "fuel_info" => TranslateTrait::translate($request->fuel_info, 'ar'),
+            "additional_info" => TranslateTrait::translate($request->additional_info, 'ar'),
+            "pickup_info" => TranslateTrait::translate($request->pickup_info, 'ar'),
+        ];
+        $lang['he'] = [
+            "free_text" => TranslateTrait::translate($request->free_text, 'he'),
+            "fuel_info" => TranslateTrait::translate($request->fuel_info, 'he'),
+            "additional_info" => TranslateTrait::translate($request->additional_info, 'he'),
+            "pickup_info" => TranslateTrait::translate($request->pickup_info, 'he'),
         ];
         $eventRef->set([
             'additional_info' => $request->additional_info,
