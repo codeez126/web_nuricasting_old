@@ -19,6 +19,9 @@ use App\Http\Controllers\TranslationController;
 Route::get('/', function () {
     return view('auth.login');
 });
+Route::get('/phpinfo', function () {
+    return phpinfo();
+});
 
 Auth::routes();
 // Event App Start
