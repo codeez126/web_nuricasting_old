@@ -41,6 +41,7 @@ Route::middleware(['user', 'fireauth'])->group(function () {
 
 
     Route::get('/data', [HomeController::class, 'data'])->name('data');
+    Route::post('/data/search', [HomeController::class, 'search'])->name('data-search');
 
     Route::get('/get/users', [FirebaseController::class, 'getUsers']);
     Route::get('/get/groups', [FirebaseController::class, 'getGroups']);

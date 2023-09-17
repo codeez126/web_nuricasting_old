@@ -141,6 +141,8 @@ class HomeController extends FirebaseController
 
     public function data()
     {
+        $events = [];
+        $joined_user = [];
         $events = app('firebase.firestore')->database()->collection('events')->documents();
         $joined_user = app('firebase.firestore')->database()->collection('users')->where('status', '=', 'accepted')->documents();
         $payment_users = array();
@@ -198,6 +200,109 @@ class HomeController extends FirebaseController
                     $paid_users[$key]['event_id'] = $event_id;
                     $paid_users[$key]['paymentType'] = (isset($payment_type[1])) ? $payment_type[1] : '';
                 }
+            }
+        }
+        return view('users.users_list', compact('joined_user', 'payment_users', 'paid_users'));
+    }
+
+    public function search(Request $request)
+    {
+        $type = $request->type;
+        $search = $request->search;
+        if ($type == 'accepted') {
+            $joined_user = app('firebase.firestore')->database()->collection('users')->where('status', '=', 'accepted')->where('name', '=', $search)->documents();
+            $data = view('users.types.acceptedUsers', compact('joined_user'))->render();
+            $response['success'] = true;
+            $response['message'] = 'Search Data';
+            $response['data'] = $data;
+            return response()->json($response);
+        } else {
+            $events = app('firebase.firestore')->database()->collection('events')->documents();
+            if ($type == 'paid') {
+                $i = 1;
+                $paid_users = [];
+                foreach ($events as $event) {
+                    $event_id = $event['event_id'];
+                    $event_name = $event['name'];
+                    $event_date = $event['date'];
+                    // ->where('isPaid', '=', FALSE)
+                    $usersFromEvent  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->where('name', '=', $search)->documents();
+                    foreach ($usersFromEvent as $key => $userFromEvent) {
+                        $payment_type = explode("_", $userFromEvent['paymentType']);
+                        $dob =  date('Y-m-d', $userFromEvent['birth']);
+                        $event_date_changed =  date('Y-m-d', $event_date);
+                        $date = new DateTime($dob);
+                        $now = new DateTime();
+                        $interval = $now->diff($date);
+                        if (isset($userFromEvent['isPaid']) && $userFromEvent['isPaid'] == TRUE) {
+                            $paid_users[$key]['name'] = $userFromEvent['name'];
+                            $paid_users[$key]['event_name'] = $event_name;
+                            $paid_users[$key]['event_date'] = $event_date_changed;
+                            $paid_users[$key]['years'] = $interval->y;
+                            $paid_users[$key]['img'] = $userFromEvent['imageUrl'];
+                            $paid_users[$key]['dob'] = $dob;
+                            $paid_users[$key]['city'] = $userFromEvent['city'];
+                            $paid_users[$key]['height'] = $userFromEvent['height'];
+                            $paid_users[$key]['gender'] = $userFromEvent['gender'];
+                            $paid_users[$key]['shirt'] = $userFromEvent['shirt'];
+                            $paid_users[$key]['short'] = $userFromEvent['short'];
+                            $paid_users[$key]['shose'] = $userFromEvent['shose'];
+                            $paid_users[$key]['custom_name'] = $userFromEvent['custom_name'];
+                            $paid_users[$key]['user_id'] = $userFromEvent['id'];
+                            $paid_users[$key]['phone'] = $userFromEvent['phone'];
+                            $paid_users[$key]['event_id'] = $event_id;
+                            $paid_users[$key]['paymentType'] = (isset($payment_type[1])) ? $payment_type[1] : '';
+                        }
+                    }
+                }
+                $data = view('users.types.paidUsers', compact('paid_users'))->render();
+                $response['success'] = true;
+                $response['message'] = 'Search Data';
+                $response['data'] = $data;
+                return response()->json($response);
+            } else {
+                $i = 1;
+                $payment_users = [];
+                foreach ($events as $event) {
+                    $event_id = $event['event_id'];
+                    $event_name = $event['name'];
+                    $event_date = $event['date'];
+                    // ->where('isPaid', '=', FALSE)
+                    $usersFromEvent  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->where('name', '=', $search)->documents();
+                    foreach ($usersFromEvent as $key => $userFromEvent) {
+                        $payment_type = explode("_", $userFromEvent['paymentType']);
+                        $dob =  date('Y-m-d', $userFromEvent['birth']);
+                        $event_date_changed =  date('Y-m-d', $event_date);
+                        $date = new DateTime($dob);
+                        $now = new DateTime();
+                        $interval = $now->diff($date);
+                        if (!isset($userFromEvent['isPaid']) || $userFromEvent['isPaid'] == FALSE) {
+                            $payment_users[$key]['name'] = $userFromEvent['name'];
+                            $payment_users[$key]['years'] = $interval->y;
+                            $payment_users[$key]['event_name'] = $event_name;
+                            $payment_users[$key]['event_date'] = $event_date_changed;
+                            $payment_users[$key]['img'] = $userFromEvent['imageUrl'];
+                            $payment_users[$key]['dob'] = $dob;
+                            $payment_users[$key]['city'] = $userFromEvent['city'];
+                            $payment_users[$key]['height'] = $userFromEvent['height'];
+                            $payment_users[$key]['gender'] = $userFromEvent['gender'];
+                            $payment_users[$key]['shirt'] = $userFromEvent['shirt'];
+                            $payment_users[$key]['short'] = $userFromEvent['short'];
+                            $payment_users[$key]['shose'] = $userFromEvent['shose'];
+                            $payment_users[$key]['custom_name'] = $userFromEvent['custom_name'];
+                            $payment_users[$key]['user_id'] = $userFromEvent['id'];
+                            $payment_users[$key]['event_id'] = $event_id;
+                            $payment_users[$key]['paymentType'] = (isset($payment_type[1])) ? $payment_type[1] : '';
+                            $payment_users[$key]['price'] = isset($userFromEvent['price']) ? $userFromEvent['price'] : 0;
+                            $payment_users[$key]['phone'] = $userFromEvent['phone'];
+                        }
+                    }
+                }
+                $data = view('users.types.pendingUsers', compact('payment_users'))->render();
+                $response['success'] = true;
+                $response['message'] = 'Search Data';
+                $response['data'] = $data;
+                return response()->json($response);
             }
         }
         return view('users.users_list', compact('joined_user', 'payment_users', 'paid_users'));

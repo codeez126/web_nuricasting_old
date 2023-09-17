@@ -260,6 +260,51 @@ $active_tab = \Request::path();
                 alert(data.msg);
             });
         }
+
+        function applySearch(type) {
+            var search = "";
+            if (type == 'accepted') {
+                console.log("accepted got", $("#search_accepted").val());
+                search = $("#search_accepted").val();
+            } else if (type == 'paid') {
+                console.log("paid got", $("#search_paid").val());
+                search = $("#search_paid").val();
+            } else {
+                console.log("pending got", $("#search_pending").val());
+                search = $("#search_pending").val();
+            }
+            console.log(search, ' search')
+            if (search == '') {
+                alert("Enter some text to search!");
+                return false;
+            }
+            $('.bg-text').show();
+            $.ajax({
+                url: "data/search",
+                data: {
+                    type: type,
+                    search: search
+                },
+                type: 'POST'
+            }).done(function(data) {
+                $('.bg-text').hide();
+                if (data.success == true) {
+                    if (type == 'accepted') {
+                        $("#joined_users").html("");
+                        $("#joined_users").html(data.data);
+                    } else if (type == 'paid') {
+                        $("#payed").html("");
+                        $("#payed").html(data.data);
+                    } else {
+                        $("#payments").html("");
+                        $("#payments").html(data.data);
+                    }
+                } else {
+                    alert(data.message);
+                }
+
+            });
+        }
     </script>
     <script>
         $("#user-avaibility").on("input", function() {
