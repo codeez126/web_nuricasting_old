@@ -1,7 +1,8 @@
 <div class="col-lg-7 col-10 text-center mx-auto mt-3 mb-3" id="">
-    <button type="button" onclick="applySearch('pending')" class="dark_background"
+    <button type="button" onclick="applySearch('pending',0)" class="dark_background"
         style="color:#fff !important; padding: 5px 20px;"><i style="font-size: 18px;"
             class="fa fa-search"></i></button>
+            <i class="fa fa-close" onclick="applySearch('pending',1)" style="position: absolute;margin-top:11px;margin-left:10px;cursor: pointer;"></i>
     <input type="text" class="" placeholder="search" name="search_pending" id="search_pending">
 </div>
 <div class="col-lg-7 col-10 text-center mx-auto mt-3 mb-3" id=""> <a

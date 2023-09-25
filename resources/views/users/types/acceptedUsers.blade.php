@@ -6,9 +6,9 @@
     </select>
 </div>
 <div class="col-lg-7 col-10 text-center mx-auto mt-3 mb-3" id="">
-    <button type="button" onclick="applySearch('accepted')" class="dark_background"
-        style="color:#fff !important; padding: 5px 20px;"><i style="font-size: 18px;"
-            class="fa fa-search"></i></button>
+    <button type="button" onclick="applySearch('accepted',0)" class="dark_background"
+        style="color:#fff !important; padding: 5px 20px;"><i style="font-size: 18px;" class="fa fa-search"></i></button>
+        <i class="fa fa-close" onclick="applySearch('accepted',1)" style="position: absolute;margin-top:11px;margin-left:10px;cursor: pointer;"></i>
     <input type="text" class="" placeholder="search" name="search_all" id="search_accepted">
 </div>
 <div class="col-lg-7 col-10 text-center mx-auto mt-3 mb-3" id=""> <a class="filter_url"
@@ -17,8 +17,7 @@
     @foreach ($joined_user as $joined)
         <div class="card mb-4 mt-4">
             <div class="card-body">
-                <div class="row mb-2 justify-content-end pt-2"
-                    style="width: 100%;margin: 0px;padding-bottom: 10px;">
+                <div class="row mb-2 justify-content-end pt-2" style="width: 100%;margin: 0px;padding-bottom: 10px;">
                     <div class="col-lg-4 mobileUserView">
                         <div class="cirlce">
                             <img width="100%" src="{{ $joined['imageUrl'] }}" />

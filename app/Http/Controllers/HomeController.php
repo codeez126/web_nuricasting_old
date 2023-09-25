@@ -210,7 +210,11 @@ class HomeController extends FirebaseController
         $type = $request->type;
         $search = $request->search;
         if ($type == 'accepted') {
-            $joined_user = app('firebase.firestore')->database()->collection('users')->where('status', '=', 'accepted')->where('name', '=', $search)->documents();
+            $joined_user = app('firebase.firestore')->database()->collection('users')->where('status', '=', 'accepted');
+            if (isset($search) && !empty($search)) {
+                $joined_user = $joined_user->where('name', '=', $search);
+            }
+            $joined_user = $joined_user->documents();
             $data = view('users.types.acceptedUsers', compact('joined_user'))->render();
             $response['success'] = true;
             $response['message'] = 'Search Data';
@@ -226,7 +230,11 @@ class HomeController extends FirebaseController
                     $event_name = $event['name'];
                     $event_date = $event['date'];
                     // ->where('isPaid', '=', FALSE)
-                    $usersFromEvent  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->where('name', '=', $search)->documents();
+                    $usersFromEvent  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users');
+                    if (isset($search) && !empty($search)) {
+                        $usersFromEvent = $usersFromEvent->where('name', '=', $search);
+                    }
+                    $usersFromEvent = $usersFromEvent->documents();
                     foreach ($usersFromEvent as $key => $userFromEvent) {
                         $payment_type = explode("_", $userFromEvent['paymentType']);
                         $dob =  date('Y-m-d', $userFromEvent['birth']);
@@ -268,7 +276,11 @@ class HomeController extends FirebaseController
                     $event_name = $event['name'];
                     $event_date = $event['date'];
                     // ->where('isPaid', '=', FALSE)
-                    $usersFromEvent  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->where('name', '=', $search)->documents();
+                    $usersFromEvent  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users');
+                    if (isset($search) && !empty($search)) {
+                        $usersFromEvent = $usersFromEvent->where('name', '=', $search);
+                    }
+                    $usersFromEvent = $usersFromEvent->documents();
                     foreach ($usersFromEvent as $key => $userFromEvent) {
                         $payment_type = explode("_", $userFromEvent['paymentType']);
                         $dob =  date('Y-m-d', $userFromEvent['birth']);

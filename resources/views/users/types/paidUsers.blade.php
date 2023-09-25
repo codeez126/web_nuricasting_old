@@ -1,6 +1,7 @@
 <div class="col-lg-7 col-10 text-center mx-auto mt-3 mb-3" id="">
-    <button type="button" onclick="applySearch('paid')" class="dark_background"
+    <button type="button" onclick="applySearch('paid',0)" class="dark_background"
         style="color:#fff !important; padding: 5px 20px;"><i style="font-size: 18px;" class="fa fa-search"></i></button>
+        <i class="fa fa-close" onclick="applySearch('paid',1)" style="position: absolute;margin-top:11px;margin-left:10px;cursor: pointer;"></i>
     <input type="text" class="" placeholder="search" name="search_paid" id="search_paid">
 </div>
 <div class="col-lg-7 col-10 text-center mx-auto mt-3 mb-3" id=""> <a href="public/paid_user_pdf"> <i

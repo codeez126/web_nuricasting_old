@@ -261,22 +261,24 @@ $active_tab = \Request::path();
             });
         }
 
-        function applySearch(type) {
+        function applySearch(type, clear) {
             var search = "";
-            if (type == 'accepted') {
-                console.log("accepted got", $("#search_accepted").val());
-                search = $("#search_accepted").val();
-            } else if (type == 'paid') {
-                console.log("paid got", $("#search_paid").val());
-                search = $("#search_paid").val();
+            if (clear === 1) {
+                if (type == 'accepted') {
+                    $("#search_accepted").val('');
+                } else if (type == 'paid') {
+                    $("#search_paid").val('');
+                } else {
+                    $("#search_pending").val('');
+                }
             } else {
-                console.log("pending got", $("#search_pending").val());
-                search = $("#search_pending").val();
-            }
-            console.log(search, ' search')
-            if (search == '') {
-                alert("Enter some text to search!");
-                return false;
+                if (type == 'accepted') {
+                    search = $("#search_accepted").val();
+                } else if (type == 'paid') {
+                    search = $("#search_paid").val();
+                } else {
+                    search = $("#search_pending").val();
+                }
             }
             $('.bg-text').show();
             $.ajax({
