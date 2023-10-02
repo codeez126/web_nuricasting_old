@@ -1,11 +1,22 @@
 @extends('layouts.layout')
 @section('content')
+    <form action="{{ url('home') }}" method="GET">
+        <div class="col-lg-7 col-10 text-center mx-auto mt-3 mb-3" id="">
+            <button type="submit" class="dark_background" style="color:#fff !important; padding: 5px 20px;"><i
+                    style="font-size: 18px;" class="fa fa-search"></i></button>
+            {{-- <button type="submit" style="border: none">
+                <i class="fa fa-close" style="position: absolute;margin-top:-15px;margin-left:20px;cursor: pointer;"></i>
+            </button> --}}
+            <input type="text" class="" placeholder="search" name="search" id="search">
+        </div>
+    </form>
     <div class="row mt-30">
         @foreach ($users as $user)
             <div class="col-lg-7 col-10  mx-auto mb-3" id="user-{{ $user['id'] }}">
                 <div class="card">
                     <div class="card-body">
-                        <div class="row mb-2 justify-content-end pt-2" style="width: 100%;margin: 0px;padding-bottom: 10px;">
+                        <div class="row mb-2 justify-content-end pt-2"
+                            style="width: 100%;margin: 0px;padding-bottom: 10px;">
                             <div class="col-lg-4 mobileUserView">
                                 <div class="cirlce">
                                     <img width="100%" src="{{ $user['imageUrl'] }}" />

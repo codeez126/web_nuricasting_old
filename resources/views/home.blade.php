@@ -14,8 +14,7 @@
             if (data.success) {
                 $("#casting").html("");
                 $("#casting").html(data.data);
-            }
-            else{
+            } else {
                 alert(data.message);
             }
             $('.bg-text').hide();

@@ -33,9 +33,14 @@ class HomeController extends FirebaseController
      * @return \Illuminate\Contracts\Support\Renderable
      */
 
-    public function index()
+    public function index(Request $request)
     {
-        $users = app('firebase.firestore')->database()->collection('users')->documents();
+        $search = $request->search;
+        $users = app('firebase.firestore')->database()->collection('users');
+        if (!empty($search)) {
+            $users = $users->where('name', '=', $search);
+        }
+        $users = $users->documents();
         return view('home', compact('users'));
     }
 
