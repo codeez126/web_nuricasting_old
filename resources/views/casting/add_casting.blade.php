@@ -19,9 +19,7 @@
                                 <input type="date" style="text-align:right;" required name="payment_date"
                                     placeholder="תאריך " class="form-control" />
                             </div>
-                            <div class="col-3 align-self-center" style="text-align:right;">
-                                תאריך צפי לתשלום:
-                            </div>
+                            <div class="col-3 align-self-center" style="text-align:right;">: תאריך צפי לתשלום</div>
                         </div>
                     </div>
                     <div class="col-lg-7 mb-1 mx-auto">
