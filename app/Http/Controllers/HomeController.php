@@ -649,6 +649,8 @@ class HomeController extends FirebaseController
             'event_id'        => $eventRef->id(),
             'status'          => 'active',
             'completion_time' => 0,
+            'payment_date' => $request->payment_date,
+            'creater_name' => $request->creater_name,
             'lang' => $lang
         ]);
         $event_id = $eventRef->id();

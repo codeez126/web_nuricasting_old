@@ -12,6 +12,22 @@
                         <input type="date" style="text-align:right;" required name="date" placeholder="תאריך "
                             class="form-control" />
                     </div>
+                    <div class="col-lg-7  mb-1 mx-auto">
+                        <div class="row">
+                            
+                            <div class="col-8">
+                                <input type="date" style="text-align:right;" required name="payment_date"
+                                    placeholder="תאריך " class="form-control" />
+                            </div>
+                            <div class="col-4 align-self-center">
+                                תאריך צפי לתשלום
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 mb-1 mx-auto">
+                        <input type="text" style="text-align:right;" required name="creater_name" placeholder="מנהל הליהוק"
+                            class="form-control" />
+                    </div>
                     <div class="col-lg-7 mb-1 mx-auto">
                         <input type="text" style="text-align:right;" required name="free_text" placeholder="שעה "
                             class="form-control" />
@@ -69,8 +85,8 @@
                                         data-target="#userListSearch"> רשימת משתמשים </button>
                                 </div>
                                 <div class="col-lg-2">
-                                    <button type="button" class=" input form-control" data-id="" data-toggle="modal"
-                                        data-target="#groupListSearch"> רשימת קבוצות </button>
+                                    <button type="button" class=" input form-control" data-id=""
+                                        data-toggle="modal" data-target="#groupListSearch"> רשימת קבוצות </button>
                                 </div>
 
                             </div>
@@ -105,7 +121,7 @@
                     <div class="modal-body">
                         <select class="form-control" name="users[]" multiple id="users">
                             @foreach ($accepted_user as $user)
-                                <option value="{{ $user['id']."~~".$user['token'] }}">
+                                <option value="{{ $user['id'] . '~~' . $user['token'] }}">
                                     {{ $user['name'] }}</option>
                             @endforeach
                         </select>
