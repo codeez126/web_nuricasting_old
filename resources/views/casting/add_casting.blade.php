@@ -15,12 +15,12 @@
                     <div class="col-lg-7  mb-1 mx-auto">
                         <div class="row">
                             
-                            <div class="col-10">
+                            <div class="col-9">
                                 <input type="date" style="text-align:right;" required name="payment_date"
                                     placeholder="תאריך " class="form-control" />
                             </div>
-                            <div class="col-2 align-self-center" style="text-align:right;">
-                                תאריך צפי לתשלום
+                            <div class="col-3 align-self-center" style="text-align:right;">
+                                תאריך צפי לתשלום:
                             </div>
                         </div>
                     </div>
