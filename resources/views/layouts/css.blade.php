@@ -216,6 +216,34 @@
         direction: rtl;
     }
 
+    .collapsible {
+        background-color: transparent !important;
+        color: #444;
+        cursor: pointer;
+        padding: 5px;
+        margin-left: auto;
+        width: auto;
+        border: 1px solid #444;
+        text-align: left;
+        outline: none;
+        font-size: 15px;
+        border-radius: 5px;
+    }
+
+    .card-custom {
+        border: none;
+        border-radius: unset
+    }
+
+    .text-modal {
+        float: right;
+        padding: 15px;
+    }
+
+    .text-modal-head {
+        font-weight: 600;
+        margin-left: 10px;
+    }
 
 
 

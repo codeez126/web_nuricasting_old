@@ -606,6 +606,17 @@ class HomeController extends FirebaseController
         $msg =  'Notification sent successfully';
         return response()->json(array('msg' => $msg), 200);
     }
+    public function bankDetail(Request $request)
+    {
+        $userId = $request->user_id;
+        $collection = 'users/' . $userId . '/Bank';
+        $bankdetails = app('firebase.firestore')->database()->collection($collection)->document('bankinformation')->snapshot();
+        if ($bankdetails->data() && !empty($bankdetails->data())) {
+            return response()->json(['success' => true, 'data' => $bankdetails->data(), 'message' => 'Bank Details found!']);
+        } else {
+            return response()->json(['success' => false, 'data' => null, 'message' => 'Bank Details not found!']);
+        }
+    }
     public function create_events(Request $request)
     {
         $users_list_notify = $request->users;
