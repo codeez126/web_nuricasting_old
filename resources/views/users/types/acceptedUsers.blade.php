@@ -33,9 +33,9 @@
                                 <div class="d-flex text-modal">
                                     <span id="bank_name"></span><span class="text-modal-head">: Bank Name </span>
                                 </div> <br>
-                                {{-- <div class="d-flex text-modal">
-                                        <span id="bank_branch_code"></span><span class="text-modal-head">: Branch Code</span>
-                                    </div> <br> --}}
+                                <div class="d-flex text-modal">
+                                    <span id="branch_name"></span><span class="text-modal-head">: Bran Name </span>
+                                </div> <br>
                                 <div class="d-flex text-modal">
                                     <span id="bank_account_number"></span><span class="text-modal-head">: Bank
                                         Account Number </span>
@@ -159,9 +159,11 @@
                 console.log(data.data.name);
                 $("#full_name").text(data.data.name)
                 $("#bank_name").text(data.data.bank_name)
+                $("#branch_name").text(data.data.branch_name + "(" + data.data.branch_code + ")")
                 // $("#bank_branch_code").text(data.data.branch_code)
                 $("#bank_account_number").text(data.data.account_number)
-                $("#bank_account_status").text(data.data.status)
+                $("#bank_account_status").text(data.data.emp_status == 0 ? "שכיר" : data.data.emp_status == 1 ?
+                    " עוסק פטור" : "עוסק מורשה/ חברה בע״מ")
                 $("#bank-deatail").toggle();
             } else {
                 alert(data.message);
