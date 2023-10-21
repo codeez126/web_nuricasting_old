@@ -153,7 +153,6 @@
         }).done(function(data) {
             $('.bg-text').hide();
             if (data.success == true) {
-                alert(data.message);
                 console.log(data);
                 console.log(data.data);
                 console.log(data.data.name);
