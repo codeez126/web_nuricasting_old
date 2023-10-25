@@ -17,7 +17,7 @@
     <div class="modal-dialog modal-dialog-centered" style="width:55%;">
         <div class="modal-content" style="overflow: hidden;">
             <div class="modal-header">
-                <h4 class="modal-title" id="custom-width-modalLabel">Bank Info</h4>
+                <h4 class="modal-title" id="custom-width-modalLabel">הצג פרטי חשבון בנק</h4>
                 <button type="button" class="close" onclick="closeModal('bank-deatail')" data-dismiss="modal"
                     aria-hidden="true">
                 </button>
@@ -28,20 +28,19 @@
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="d-flex text-modal">
-                                    <span id="full_name"></span><span class="text-modal-head">: Full Name </span>
+                                    <span id="full_name"></span><span class="text-modal-head">: שם המוטב</span>
                                 </div> <br>
                                 <div class="d-flex text-modal">
-                                    <span id="bank_name"></span><span class="text-modal-head">: Bank Name </span>
+                                    <span id="bank_name"></span><span class="text-modal-head">: בנק וסניף</span>
                                 </div> <br>
                                 <div class="d-flex text-modal">
-                                    <span id="branch_name"></span><span class="text-modal-head">: Bran Name </span>
+                                    <span id="branch_name"></span><span class="text-modal-head">: סניף </span>
                                 </div> <br>
                                 <div class="d-flex text-modal">
-                                    <span id="bank_account_number"></span><span class="text-modal-head">: Bank
-                                        Account Number </span>
+                                    <span id="bank_account_number"></span><span class="text-modal-head">: מספר חשבון</span>
                                 </div> <br>
                                 <div class="d-flex text-modal">
-                                    <span id="bank_account_status"></span><span class="text-modal-head">: Status
+                                    <span id="bank_account_status"></span><span class="text-modal-head">: סטטוס
                                     </span>
                                 </div> <br>
                             </div>
