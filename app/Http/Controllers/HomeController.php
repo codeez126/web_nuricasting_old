@@ -590,20 +590,24 @@ class HomeController extends FirebaseController
         $event_id = $request->event;
         $eventRef = app('firebase.firestore')->database()->collection('events')->document($event_id)->snapshot();
         $users = $eventRef->data()['user_ids_for_notifications'];
-        $conditionParams = [];
-        $tempParams['column'] = 'id';
-        $tempParams['value'] = $users;
-        $tempParams['condition'] = 'in';
-        $conditionParams[] = $tempParams;
-        $users = self::Model('users', true, $conditionParams);
-        foreach ($users as $user) {
-            $fcm = $user['token'];
-            $title = "Nuri Casting";
-            //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
-            $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
-            $this->sendNotification($fcm, $title, $body, $event_id);
+        if (sizeof($users) > 0) {
+            $conditionParams = [];
+            $tempParams['column'] = 'id';
+            $tempParams['value'] = $users;
+            $tempParams['condition'] = 'in';
+            $conditionParams[] = $tempParams;
+            $users = self::Model('users', true, $conditionParams);
+            foreach ($users as $user) {
+                $fcm = $user['token'];
+                $title = "Nuri Casting";
+                //$body = "יום צילום חדש זמין באפליקציה, תרצו להשתתף?";
+                $body = " יום צילומים חדש זמין באפליקציה, האם תרצה להשתתף? ";
+                $this->sendNotification($fcm, $title, $body, $event_id);
+            }
+            $msg =  'Notification sent successfully';
+        } else {
+            $msg =  'No user found to send notification';
         }
-        $msg =  'Notification sent successfully';
         return response()->json(array('msg' => $msg), 200);
     }
     public function bankDetail(Request $request)
