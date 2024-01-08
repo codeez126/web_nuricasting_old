@@ -1061,7 +1061,9 @@ class HomeController extends FirebaseController
         $users_status = $event->data()['users_status'];
         $array = array();
         $key = array_search($user_id, array_column($users_status, 'id'));
+        dd($key);
         if ($key !== false) {
+            dd('here');
             $users_status[$key]['status'] = 'rejected';
             $student = app('firebase.firestore')->database()->collection('events')->document($event_id)->update([['path' => 'users_status', 'value' => $users_status]]);
             app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->update([['path' => 'event_status', 'value' => 'rejected']]);
@@ -1070,6 +1072,8 @@ class HomeController extends FirebaseController
             $title = "Nuri Casting";
             $body = " לצערינו- לא התקבלת ליום הצילום הנ״ל, נשמח שתגיש מועמדויות נוספות בהמשך! ";
             $this->sendNotification($fcm, $title, $body, $event_id);
+        } else {
+            dd("user not found");
         }
         $msg =  'User Rejected Successfully';
         return response()->json(array('msg' => $msg), 200);
