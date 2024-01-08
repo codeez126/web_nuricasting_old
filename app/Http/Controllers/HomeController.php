@@ -1059,11 +1059,9 @@ class HomeController extends FirebaseController
         $user_id  = $request->id;
         $event = app('firebase.firestore')->database()->collection('events')->document($event_id)->snapshot();
         $users_status = $event->data()['users_status'];
-        $array = array();
+        dd($users_status);
         $key = array_search($user_id, array_column($users_status, 'id'));
-        dd($key);
         if ($key !== false) {
-            dd('here');
             $users_status[$key]['status'] = 'rejected';
             $student = app('firebase.firestore')->database()->collection('events')->document($event_id)->update([['path' => 'users_status', 'value' => $users_status]]);
             app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->update([['path' => 'event_status', 'value' => 'rejected']]);
