@@ -1059,7 +1059,6 @@ class HomeController extends FirebaseController
         $user_id  = $request->id;
         $event = app('firebase.firestore')->database()->collection('events')->document($event_id)->snapshot();
         $users_status = $event->data()['users_status'];
-        dd($users_status);
         $key = array_search($user_id, array_column($users_status, 'id'));
         if ($key !== false) {
             $users_status[$key]['status'] = 'rejected';
@@ -1070,11 +1069,13 @@ class HomeController extends FirebaseController
             $title = "Nuri Casting";
             $body = " לצערינו- לא התקבלת ליום הצילום הנ״ל, נשמח שתגיש מועמדויות נוספות בהמשך! ";
             $this->sendNotification($fcm, $title, $body, $event_id);
+            $msg =  'User Rejected Successfully';
+            $data = [];
         } else {
-            dd("user not found");
+            $msg =  'Selected user not found';
+            $data = $users_status;
         }
-        $msg =  'User Rejected Successfully';
-        return response()->json(array('msg' => $msg), 200);
+        return response()->json(array('msg' => $msg, 'data' => $data), 200);
     }
     public function accept_user_for_event(Request $request)
     {
@@ -1096,9 +1097,13 @@ class HomeController extends FirebaseController
             $title   = "Nuri Casting";
             $body    = "בקשתך להשתתפות ביום הצילום אושרה";
             $this->sendNotification($fcm, $title, $body, $event_id);
+            $msg =  'User Approved Successfully';
+            $data = [];
+        } else {
+            $msg =  'Selected user not found';
+            $data = $users_status;
         }
-        $msg =  'User Approved Successfully';
-        return response()->json(array('msg' => $msg), 200);
+        return response()->json(array('msg' => $msg, 'data' => $data), 200);
     }
     public function sendNotification($fcm, $title, $body, $event_id = null)
     {
