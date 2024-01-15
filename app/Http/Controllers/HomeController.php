@@ -1057,12 +1057,20 @@ class HomeController extends FirebaseController
     {
         $event_id = $request->event_id;
         $user_id  = $request->id;
-        $event = app('firebase.firestore')->database()->collection('events')->document($event_id)->snapshot();
-        $users_status = $event->data()['users_status'];
-        $key = array_search($user_id, array_column($users_status, 'id'));
+        $user_events = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->documents();
+        $user_array_status = [];
+        foreach ($user_events as $user) {
+            $tempArray = ['id' => $user->data()['id'], 'status' => $user->data()['event_status'] != '' ? $user->data()['event_status'] : 'pending'];
+            if ($user_id == $user->data()['id']) {
+                $tempArray['status'] = "rejected";
+            }
+            array_push($user_array_status, $tempArray);
+        }
+        $key = array_search($user_id, array_column($user_array_status, 'id'));
+        $msg = '';
+        $data = [];
         if ($key !== false) {
-            $users_status[$key]['status'] = 'rejected';
-            $student = app('firebase.firestore')->database()->collection('events')->document($event_id)->update([['path' => 'users_status', 'value' => $users_status]]);
+            $student = app('firebase.firestore')->database()->collection('events')->document($event_id)->update([['path' => 'users_status', 'value' => $user_array_status]]);
             app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->update([['path' => 'event_status', 'value' => 'rejected']]);
             $user  = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->snapshot()->data();
             $fcm = $user['token'];
@@ -1073,7 +1081,7 @@ class HomeController extends FirebaseController
             $data = [];
         } else {
             $msg =  'Selected user not found';
-            $data = $users_status;
+            $data = $user_array_status;
         }
         return response()->json(array('msg' => $msg, 'data' => $data), 200);
     }
@@ -1081,16 +1089,20 @@ class HomeController extends FirebaseController
     {
         $event_id = $request->event_id;
         $user_id  = $request->id;
-        $event = app('firebase.firestore')->database()->collection('events')->document($event_id)->snapshot();
-
-        $users_status = $event->data()['users_status'];
-
-        $array = array();
-
-        $key = array_search($user_id, array_column($users_status, 'id'));
+        $user_events = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->documents();
+        $user_array_status = [];
+        foreach ($user_events as $user) {
+            $tempArray = ['id' => $user->data()['id'], 'status' => $user->data()['event_status'] != '' ? $user->data()['event_status'] : 'pending'];
+            if ($user_id == $user->data()['id']) {
+                $tempArray['status'] = "approved";
+            }
+            array_push($user_array_status, $tempArray);
+        }
+        $key = array_search($user_id, array_column($user_array_status, 'id'));
+        $msg = '';
+        $data = [];
         if ($key !== false) {
-            $users_status[$key]['status'] = 'approved';
-            $student = app('firebase.firestore')->database()->collection('events')->document($event_id)->update([['path' => 'users_status', 'value' => $users_status]]);
+            $student = app('firebase.firestore')->database()->collection('events')->document($event_id)->update([['path' => 'users_status', 'value' => $user_array_status]]);
             $users   = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->update([['path' => 'event_status', 'value' => 'approved']]);
             $user    = app('firebase.firestore')->database()->collection('events/' . $event_id . '/users')->document($user_id)->snapshot();
             $fcm     = $user->data()['token'];
@@ -1101,7 +1113,7 @@ class HomeController extends FirebaseController
             $data = [];
         } else {
             $msg =  'Selected user not found';
-            $data = $users_status;
+            $data = $user_array_status;
         }
         return response()->json(array('msg' => $msg, 'data' => $data), 200);
     }
