@@ -14,6 +14,10 @@ use Exception;
 use  PDF;
 use ZipArchive;
 use App\Traits\TranslateTrait;
+use Error;
+use Illuminate\Support\Facades\Log;
+use Kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Messaging;
 
 class HomeController extends FirebaseController
 {
@@ -1117,7 +1121,61 @@ class HomeController extends FirebaseController
         }
         return response()->json(array('msg' => $msg, 'data' => $data), 200);
     }
-    public function sendNotification($fcm, $title, $body, $event_id = null)
+    public function sendNotification($fcm_tokens, $title, $body, $event_id = null)
+    {
+        try {
+            $data = [];
+            if ($event_id) {
+                $data["notification"]["click_action"] = "Details";
+                $data["data"] = [
+                    "event_id" => $event_id
+                ];
+            }
+            Log::debug("event_id = " . $event_id);
+            Log::debug("fcm = " . json_encode($fcm_tokens));
+            Log::debug("title = " . $title);
+            Log::debug("body = " . $body);
+            Log::debug("data = " . json_encode($data));
+
+            if (is_string($fcm_tokens) && $fcm_tokens) {
+                $fcm_tokens = [$fcm_tokens];
+            } else if ((is_array($fcm_tokens) && count($fcm_tokens) == 0) || $fcm_tokens == null) {
+                return [true, "No FCM Tokens Found"];
+            }
+            foreach ($fcm_tokens as $fcm) {
+                $factory = (new Factory)->withServiceAccount(config('firebase.credentials.file'));
+                $messaging = $factory->createMessaging();
+                $message = CloudMessage::withTarget('token', $fcm)
+                    ->withNotification(Messaging\Notification::create($title, $body))
+                    ->withData($data)
+                    ->withAndroidConfig([
+                        'notification' => [
+                            'sound' => 'default'  // or specify your custom sound file name (e.g., 'sound.mp3')
+                        ]
+                    ])
+                    ->withApnsConfig([
+                        'payload' => [
+                            'aps' => [
+                                'sound' => 'default'  // or specify your custom sound file name (e.g., 'sound.aiff')
+                            ]
+                        ]
+                    ]);
+                $response = $messaging->send($message);
+                Log::debug(json_encode($response));
+            }
+            Log::debug("Notification Sent Successfully");
+            return [true, "Notification Sent Successfully"];
+        } catch (Exception $e) {
+            Log::debug($e->getMessage());
+            Log::debug($e->getLine());
+            return [false, $e->getMessage(), $e->getLine()];
+        } catch (Error $e) {
+            Log::debug($e->getMessage());
+            Log::debug($e->getLine());
+            return [false, $e->getMessage(), $e->getLine()];
+        }
+    }
+    public function sendNotificationOLD($fcm, $title, $body, $event_id = null)
     {
 
         $SERVER_API_KEY = config('firebase.legacy_fcm_secondary_server_key');
