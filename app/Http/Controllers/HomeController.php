@@ -1124,10 +1124,13 @@ class HomeController extends FirebaseController
     public function sendNotification($fcm_tokens, $title, $body, $event_id = null)
     {
         try {
-            $data = [];
+            $data  = [];
             if ($event_id) {
-                $data["notification"]["click_action"] = "Details";
-                $data["data"] = [
+                // $data["notification"]["click_action"] = "Details";
+                // $data["data"] = [
+                //     "event_id" => $event_id
+                // ];
+                $data = [
                     "event_id" => $event_id
                 ];
             }
