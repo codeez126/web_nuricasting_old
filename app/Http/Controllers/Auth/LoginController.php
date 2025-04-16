@@ -16,6 +16,7 @@ use Session;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Twilio\Rest\Client;
 
 class LoginController extends Controller
 {
@@ -96,8 +97,8 @@ class LoginController extends Controller
          return response()->json(['status' => 'error', 'data' => [], 'message' => 'Phone number is required!']);
       }
       $user = User::where('phone', $phone)->first();
-      // $otp = rand(1000, 9999);
-      $otp = '1111';
+      $otp = rand(1000, 9999);
+      // $otp = '1111';
       if ($user) {
          Log::debug("user found");
          $user->otp = $otp;
@@ -109,7 +110,22 @@ class LoginController extends Controller
          Log::debug("user not found");
          User::create(['name' => $uid, 'password' => $password, 'phone' => $phone, 'email' => $phone, 'firebase_id' => $uid, 'otp' => $otp]);
       }
-      return response()->json(['status' => 'success', 'data' => [], 'message' => 'Otp sent successfully!']);
+      $sid = config('app.TWILIO_SID');
+      $authToken = config('app.TWILIO_AUTH_TOKEN');
+      $twilioNumber = config('app.TWILIO_PHONE_NUMBER');
+      $message = 'Your otp for login is ' . $otp;
+      try {
+         $client = new Client($sid, $authToken);
+         $client->messages->create($phone, [
+            'from' => $twilioNumber,
+            'body' => $message,
+         ]);
+         Log::info("SMS sent successfully to $phone");
+         return response()->json(['status' => 'success', 'data' => [], 'message' => 'Otp sent successfully!']);
+      } catch (\Exception $e) {
+         Log::error("Failed to send SMS: " . $e->getMessage());
+         return response()->json(['status' => 'error', 'data' => [], 'message' => $e->getMessage()]);
+      }
    }
 
    public function verifyOtp(Request $request)
@@ -126,7 +142,7 @@ class LoginController extends Controller
       if ($user) {
          Log::debug("Otp verified $phone");
          $user->update(['otp' => null, 'otp_verified' => true]);
-          $user = $user->only(['phone', 'firebase_id']);
+         $user = $user->only(['phone', 'firebase_id']);
          return response()->json(['status' => 'success', 'data' => $user, 'message' => 'Otp verified successfully!']);
       }
       Log::debug("Otp not verified $phone");
