@@ -14,6 +14,8 @@ use Illuminate\Validation\ValidationException;
 use Auth;
 use Session;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class LoginController extends Controller
 {
@@ -85,5 +87,49 @@ class LoginController extends Controller
       } catch (InvalidToken $e) {
          return redirect()->route('login');
       }
+   }
+
+   public function sendOtp(Request $request)
+   {
+      $phone = $request->phone;
+      if (!$phone) {
+         return response()->json(['status' => 'error', 'data' => [], 'message' => 'Phone number is required!']);
+      }
+      $user = User::where('phone', $phone)->first();
+      // $otp = rand(1000, 9999);
+      $otp = '1111';
+      if ($user) {
+         Log::debug("user found");
+         $user->otp = $otp;
+         $user->save();
+      } else {
+         $uid = uniqid();
+         $password = Hash::make('Pakistan.1947.nuricasting');
+         Log::debug("Generated UID: " . $uid);
+         Log::debug("user not found");
+         User::create(['name' => $uid, 'password' => $password, 'phone' => $phone, 'email' => $phone, 'firebase_id' => $uid, 'otp' => $otp]);
+      }
+      return response()->json(['status' => 'success', 'data' => [], 'message' => 'Otp sent successfully!']);
+   }
+
+   public function verifyOtp(Request $request)
+   {
+      $phone = $request->phone;
+      $otp = $request->otp;
+      if (!$phone) {
+         return response()->json(['status' => 'error', 'data' => [], 'message' => 'Phone number is required!']);
+      }
+      if (!$otp) {
+         return response()->json(['status' => 'error', 'data' => [], 'message' => 'Otp is required!']);
+      }
+      $user = User::where('phone', $phone)->where('otp', $otp)->first();
+      if ($user) {
+         Log::debug("Otp verified $phone");
+         $user->update(['otp' => null, 'otp_verified' => true]);
+          $user = $user->only(['phone', 'firebase_id']);
+         return response()->json(['status' => 'success', 'data' => $user, 'message' => 'Otp verified successfully!']);
+      }
+      Log::debug("Otp not verified $phone");
+      return response()->json(['status' => 'error', 'data' => [], 'message' => 'Invalid Otp!']);
    }
 }

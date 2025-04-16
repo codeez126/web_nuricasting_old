@@ -13,7 +13,7 @@ class User extends Authenticatable
 
 
     protected $fillable = [
-      'displayName', 'email', 'localId',
+      'displayName', 'email', 'localId', 'phone', 'firebase_id', 'name', 'otp_verified', 'otp','password'
    ];
 
    public function getAuthIdentifierName() {

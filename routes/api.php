@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FirebaseController;
@@ -21,3 +22,7 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 Route::middleware(['user', 'fireauth'])->group(function () {
     Route::get('/get/users', [FirebaseController::class, 'getUsers']);
 });
+
+Route::post('send/otp',[LoginController::class,'sendOtp']);
+Route::post('verify/otp',[LoginController::class,'verifyOtp']);
+
