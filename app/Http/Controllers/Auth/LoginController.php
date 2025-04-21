@@ -121,10 +121,10 @@ class LoginController extends Controller
             'body' => $message,
          ]);
          Log::info("SMS sent successfully to $phone");
-         return response()->json(['status' => 'success', 'data' => [], 'message' => 'Otp sent successfully!']);
+         return response()->json(['status' => 'success', 'data' => null, 'message' => 'Otp sent successfully!']);
       } catch (\Exception $e) {
          Log::error("Failed to send SMS: " . $e->getMessage());
-         return response()->json(['status' => 'error', 'data' => [], 'message' => $e->getMessage()]);
+         return response()->json(['status' => 'error', 'data' => null, 'message' => $e->getMessage()]);
       }
    }
 
@@ -133,10 +133,10 @@ class LoginController extends Controller
       $phone = $request->phone;
       $otp = $request->otp;
       if (!$phone) {
-         return response()->json(['status' => 'error', 'data' => [], 'message' => 'Phone number is required!']);
+         return response()->json(['status' => 'error', 'data' => null, 'message' => 'Phone number is required!']);
       }
       if (!$otp) {
-         return response()->json(['status' => 'error', 'data' => [], 'message' => 'Otp is required!']);
+         return response()->json(['status' => 'error', 'data' => null, 'message' => 'Otp is required!']);
       }
       $user = User::where('phone', $phone)->where('otp', $otp)->first();
       if ($user) {
@@ -146,6 +146,6 @@ class LoginController extends Controller
          return response()->json(['status' => 'success', 'data' => $user, 'message' => 'Otp verified successfully!']);
       }
       Log::debug("Otp not verified $phone");
-      return response()->json(['status' => 'error', 'data' => [], 'message' => 'Invalid Otp!']);
+      return response()->json(['status' => 'error', 'data' => null, 'message' => 'Invalid Otp!']);
    }
 }
