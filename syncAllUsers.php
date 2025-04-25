@@ -62,10 +62,16 @@ try {
 foreach ($users as $key => $userRecord) {
     $uid   = $userRecord->uid;
     $phone = $userRecord->phoneNumber ?? '+923431700215';
+    if (is_string($phone) && isset($phone[3]) && $phone[3] === '0') {
+        $phone = substr($phone, 0, 3) . substr($phone, 4);
+    }
+    else if (is_string($phone) && isset($phone[4]) && $phone[4] === '0') {
+        $phone = substr($phone, 0, 4) . substr($phone, 5);
+    }
     $firebase_id = $uid;
     if (!$phone && $userRecord->email == 'sanaulah.rafique@gmail.com') {
         $phone = "+923431700215";
-    } else {
+    } else if (!$phone) {
         $phone = "+923013117649";
     }
     $email = $userRecord->email       ?? $phone;
