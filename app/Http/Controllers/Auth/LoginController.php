@@ -98,7 +98,11 @@ class LoginController extends Controller
       }
       $user = User::where('phone', $phone)->first();
       $otp = rand(1000, 9999);
-      // $otp = '1111';
+      $isTestPhone = false;
+      if (config('app.test_phone') && config('app.test_otp')) {
+         $otp = config('app.test_otp');
+         $isTestPhone = true;
+      }
       if ($user) {
          Log::debug("user found");
          $user->otp = $otp;
@@ -109,6 +113,10 @@ class LoginController extends Controller
          Log::debug("Generated UID: " . $uid);
          Log::debug("user not found");
          User::create(['name' => $uid, 'password' => $password, 'phone' => $phone, 'email' => $phone, 'firebase_id' => $uid, 'otp' => $otp]);
+      }
+      if ($isTestPhone) {
+         Log::debug("Test phone number, not sending OTP");
+         return response()->json(['status' => 'success', 'data' => null, 'message' => 'Otp sent successfully!']);
       }
       $sid = config('app.TWILIO_SID');
       $authToken = config('app.TWILIO_AUTH_TOKEN');

@@ -60,6 +60,9 @@ return [
     'TWILIO_AUTH_TOKEN' => env('TWILIO_AUTH_TOKEN'),
     'TWILIO_PHONE_NUMBER' => env('TWILIO_PHONE_NUMBER'),
 
+    'test_phone' => env('TEST_PHONE'),
+    'test_otp' => env('TEST_OTP'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
