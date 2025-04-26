@@ -99,7 +99,7 @@ class LoginController extends Controller
       $user = User::where('phone', $phone)->first();
       $otp = rand(1000, 9999);
       $isTestPhone = false;
-      if (config('app.test_phone') && config('app.test_otp')) {
+      if (config('app.test_phone') && config('app.test_otp') && $phone == config('app.test_phone')) {
          $otp = config('app.test_otp');
          $isTestPhone = true;
       }
